@@ -1,0 +1,2443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hawky.ai × Breltz Bags | Commerce Intelligence Engine</title>
+  <link rel="icon" type="image/jpeg" href="hawky-logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            warmBg: '#F6F8F6',
+            cardBg: '#FFFFFF',
+            softAlabaster: '#F7F9F7',
+            borderGray: '#E5E8E5',
+            borderSubtle: '#D5DAD5',
+            charcoal: '#242625',
+            charcoalHover: '#2E3230',
+            charcoalDeep: '#1A1C1B',
+            charcoalLight: '#2F3430',
+            charcoalBorder: '#363B37',
+            mutedGray: '#6B7280',
+            accentEmerald: '#10B981',
+            accentRose: '#EF4444',
+            accentAmber: '#F59E0B',
+            mintBg: '#EBF4EE',
+            mintBorder: '#CFE0D3',
+            mintCard: '#D2E5D6',
+            mintDark: '#1E432A',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-thumb { background: #D1D5DB; border-radius: 9999px; }
+    .pulse-dot { animation: pulse 1.8s infinite cubic-bezier(0.66, 0, 0, 1); }
+    @keyframes pulse { to { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); } }
+    .sidebar-active {
+      background-color: #313732 !important;
+      color: #FFFFFF !important;
+      font-weight: 600;
+      border: 1px solid #3E4540 !important;
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.2);
+    }
+    .sidebar-active i { color: #34D399 !important; }
+  </style>
+</head>
+<body class="bg-warmBg text-charcoal font-sans min-h-screen antialiased selection:bg-charcoal selection:text-white">
+
+  <!-- MOBILE SIDEBAR BACKDROP -->
+  <div id="mobileSidebarBackdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 z-40 bg-black/50 backdrop-blur-xs hidden md:hidden"></div>
+
+  <!-- ============================================================ -->
+  <!-- LEFT VERTICAL SIDEBAR (Fixed / #242625 Charcoal-Olive)       -->
+  <!-- ============================================================ -->
+  <aside id="sidebarElem" class="fixed top-0 bottom-0 left-0 z-40 w-64 h-screen bg-charcoal text-gray-300 flex flex-col justify-between border-r border-[#2E312F] select-none transition-transform duration-300 -translate-x-full md:translate-x-0 flex-shrink-0 shadow-md">
+    <div class="flex flex-col flex-1 overflow-y-auto">
+      
+      <!-- Brand Header -->
+      <div class="h-14 px-4 flex items-center justify-between border-b border-[#2E312F] bg-black/10">
+        <div class="flex items-center gap-2.5">
+          <!-- Hawky Logo Mark -->
+          <div class="w-8 h-8 rounded-lg overflow-hidden bg-black flex items-center justify-center shadow-xs border border-white/20 flex-shrink-0">
+            <img src="hawky-logo.jpg" alt="Hawky.ai Logo" class="w-full h-full object-cover">
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-bold text-sm tracking-tight text-white font-sans">Hawky.ai</span>
+              <span class="text-[9px] bg-emerald-950 text-emerald-400 font-mono px-1 rounded border border-emerald-800">FDE</span>
+            </div>
+            <div class="text-[10px] text-gray-400 leading-none truncate max-w-[130px]">Breltz Bags Instance</div>
+          </div>
+        </div>
+        <button onclick="toggleMobileSidebar()" class="md:hidden text-gray-400 hover:text-white p-1">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Navigation Links -->
+      <div class="px-3 py-3 space-y-5">
+        
+        <!-- SECTION 1: WORKSPACE -->
+        <div>
+          <div class="px-2 text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1.5">
+            Workspace
+          </div>
+          <nav class="space-y-0.5 text-xs">
+            <!-- View 1 Tab -->
+            <button onclick="switchView('view-exec')" id="nav-view-exec" class="sidebar-nav-item sidebar-active w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-left transition hover:bg-charcoalHover hover:text-white group">
+              <div class="flex items-center gap-2.5">
+                <i data-lucide="layout-grid" class="w-4 h-4 text-emerald-400"></i>
+                <span class="font-medium text-white">Overview & Command</span>
+              </div>
+              <span id="nav-badge-view-exec" class="text-[9px] font-mono px-1.5 py-0.2 rounded bg-white/10 text-emerald-300 font-semibold">Active</span>
+            </button>
+
+            <!-- Quick Subnav: True Net-ROAS Matrix -->
+            <button onclick="jumpToSection('roasMatrixSection')" class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left text-gray-400 hover:bg-charcoalHover hover:text-gray-200 transition">
+              <div class="flex items-center gap-2.5 pl-2">
+                <i data-lucide="trending-up" class="w-3.5 h-3.5 text-gray-400"></i>
+                <span>True Net-ROAS Matrix</span>
+              </div>
+              <span class="text-[9px] font-mono px-1 rounded text-gray-400">5 Ads</span>
+            </button>
+
+            <!-- Quick Subnav: Reverse QC Stock -->
+            <button onclick="jumpToSection('transitKpiCard')" class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left text-gray-400 hover:bg-charcoalHover hover:text-gray-200 transition">
+              <div class="flex items-center gap-2.5 pl-2">
+                <i data-lucide="package-check" class="w-3.5 h-3.5 text-gray-400"></i>
+                <span>Reverse QC Stock</span>
+              </div>
+              <span class="text-[9px] font-mono px-1 rounded bg-amber-950/80 text-amber-300 border border-amber-800/60">300u</span>
+            </button>
+          </nav>
+        </div>
+
+        <!-- SECTION 2: AI WORKSPACE -->
+        <div>
+          <div class="px-2 text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1.5">
+            AI Workspace
+          </div>
+          <nav class="space-y-0.5 text-xs">
+            <!-- View 2 Tab -->
+            <button onclick="switchView('view-guardrail')" id="nav-view-guardrail" class="sidebar-nav-item w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-left text-gray-300 hover:bg-charcoalHover hover:text-white transition group">
+              <div class="flex items-center gap-2.5">
+                <i data-lucide="shield-check" class="w-4 h-4 text-gray-400 group-hover:text-emerald-400 transition"></i>
+                <span class="font-medium">Creative Guardrail</span>
+              </div>
+              <span id="nav-badge-view-guardrail" class="text-[9px] font-mono px-1.5 py-0.2 rounded bg-white/5 text-gray-400">FDE AI</span>
+            </button>
+
+            <!-- View 3 Tab -->
+            <button onclick="switchView('view-portal')" id="nav-view-portal" class="sidebar-nav-item w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-left text-gray-300 hover:bg-charcoalHover hover:text-white transition group">
+              <div class="flex items-center gap-2.5">
+                <i data-lucide="repeat" class="w-4 h-4 text-gray-400 group-hover:text-emerald-400 transition"></i>
+                <span class="font-medium">Return Interception</span>
+              </div>
+              <span id="nav-badge-view-portal" class="text-[9px] font-mono px-1.5 py-0.2 rounded bg-emerald-950 text-emerald-400 border border-emerald-800/80"><span id="sidebarInterceptedCount">14</span> Intercepted</span>
+            </button>
+
+            <!-- Root Cause NLP Deep Dive -->
+            <button onclick="jumpToSection('rootCausesSection')" class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left text-gray-400 hover:bg-charcoalHover hover:text-gray-200 transition">
+              <div class="flex items-center gap-2.5 pl-2">
+                <i data-lucide="git-merge" class="w-3.5 h-3.5 text-gray-400"></i>
+                <span>Freshdesk NLP Mining</span>
+              </div>
+              <span class="text-[9px] font-mono text-gray-400">5 Causes</span>
+            </button>
+          </nav>
+        </div>
+
+        <!-- SECTION 3: STITCHED DATA PIPELINE STATUS -->
+        <div class="pt-2 border-t border-[#2E312F]">
+          <div class="p-2.5 bg-black/20 rounded-xl border border-white/5">
+            <div class="flex items-center justify-between text-[10px] mb-1">
+              <span class="font-bold text-gray-300 uppercase tracking-wider">Data Pipeline</span>
+              <span class="flex items-center gap-1 text-emerald-400 font-mono text-[9px]">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Live 42ms
+              </span>
+            </div>
+            <p class="text-[10px] text-gray-400 leading-tight">
+              5 stitched streams: Shopify, Unicommerce, QC, Freshdesk & Meta.
+            </p>
+            <button onclick="toggleModal('pipelineModal', true)" class="mt-2 text-[10px] text-emerald-400 hover:text-emerald-300 font-medium flex items-center gap-1 transition">
+              Inspect Architecture →
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Settings & Client User Profile (Aditya Menon • CEO Breltz) -->
+    <div class="p-3 border-t border-[#2E312F] space-y-2 bg-black/10">
+      <div class="flex items-center justify-between text-xs text-gray-400 px-1">
+        <button onclick="showToast('Settings panel opens Breltz workspace preferences.')" class="flex items-center gap-1.5 hover:text-white transition">
+          <i data-lucide="settings" class="w-3.5 h-3.5"></i> Settings
+        </button>
+        <button onclick="showToast('Hawky FDE Support: support@hawky.ai')" class="flex items-center gap-1.5 hover:text-white transition">
+          <i data-lucide="help-circle" class="w-3.5 h-3.5"></i> Help
+        </button>
+      </div>
+
+      <!-- User Profile: Aditya Menon -->
+      <div class="flex items-center gap-2.5 p-2 rounded-lg bg-white/5 border border-white/5">
+        <div class="w-7 h-7 rounded-full bg-emerald-900 border border-emerald-600 text-emerald-300 flex items-center justify-center font-bold text-xs font-mono">
+          AM
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="text-xs font-semibold text-white truncate">Aditya Menon</div>
+          <div class="text-[10px] text-gray-400 truncate">Co-founder & CEO • Breltz</div>
+        </div>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-gray-500"></i>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============================================================ -->
+  <!-- MAIN CONTENT CONTAINER (Scrollable / md:pl-64)               -->
+  <!-- ============================================================ -->
+  <div class="md:pl-64 flex-1 flex flex-col min-h-screen w-full min-w-0">
+    
+    <!-- TOP APP BAR -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-borderGray shadow-xs">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-3">
+        
+        <!-- Mobile Toggle & Breadcrumbs -->
+        <div class="flex items-center gap-2.5">
+          <button onclick="toggleMobileSidebar()" class="md:hidden text-mutedGray hover:text-charcoal p-1">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div class="w-6 h-6 rounded-md overflow-hidden bg-black flex items-center justify-center border border-borderGray flex-shrink-0 md:hidden">
+            <img src="hawky-logo.jpg" alt="Hawky.ai Logo" class="w-full h-full object-cover">
+          </div>
+          <div class="flex items-center gap-1.5 text-xs text-mutedGray font-medium">
+            <span>Workspace</span>
+            <span>/</span>
+            <span class="text-charcoal font-semibold" id="topBreadcrumb">Overview & Command</span>
+          </div>
+        </div>
+
+        <!-- Centered Search Bar -->
+        <div class="hidden lg:flex items-center w-60 sm:w-64 max-w-xs mx-3">
+          <div class="relative w-full">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-mutedGray">
+              <i data-lucide="search" class="w-3.5 h-3.5"></i>
+            </div>
+            <input type="text" placeholder="Search SKU, Order, Ticket..." class="w-full pl-8 pr-11 py-1.5 text-xs bg-warmBg border border-borderGray rounded-lg text-charcoal placeholder-mutedGray focus:outline-none focus:border-charcoal focus:bg-white transition" onkeydown="if(event.key==='Enter') showToast('Searching Breltz workspace: ' + this.value)">
+            <div class="absolute inset-y-0 right-0 pr-2 flex items-center pointer-events-none">
+              <kbd class="text-[9px] font-mono text-mutedGray bg-white border border-borderGray px-1 py-0.5 rounded shadow-2xs">⌘K</kbd>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-STEP GUIDED DEMO BAR -->
+        <div class="hidden sm:flex items-center gap-1.5 bg-softAlabaster border border-borderGray px-2.5 py-1 rounded-full shadow-2xs">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-charcoal flex items-center gap-1 font-mono">
+            <i data-lucide="play" class="w-3 h-3 text-emerald-600 fill-emerald-600"></i> Demo:
+          </span>
+          <div class="flex items-center gap-1 text-xs">
+            <button onclick="runDemoStep(1)" id="demoStep1Btn" class="demo-step-btn px-2 py-0.5 rounded-full font-medium transition text-charcoal hover:bg-white hover:shadow-2xs border border-transparent hover:border-borderGray">
+              1. CAPI Sync
+            </button>
+            <span class="text-borderSubtle text-[10px]">•</span>
+            <button onclick="runDemoStep(2)" id="demoStep2Btn" class="demo-step-btn px-2 py-0.5 rounded-full font-medium transition text-charcoal hover:bg-white hover:shadow-2xs border border-transparent hover:border-borderGray">
+              2. Audit 16" Ad
+            </button>
+            <span class="text-borderSubtle text-[10px]">•</span>
+            <button onclick="runDemoStep(3)" id="demoStep3Btn" class="demo-step-btn px-2 py-0.5 rounded-full font-medium transition text-charcoal hover:bg-white hover:shadow-2xs border border-transparent hover:border-borderGray">
+              3. Deflect #BR-8841
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Quick Actions -->
+        <div class="flex items-center gap-2.5">
+          <!-- Live Pipeline Pill -->
+          <button onclick="toggleModal('pipelineModal', true)" class="hidden xl:flex items-center gap-2 bg-softAlabaster hover:bg-borderGray border border-borderGray rounded-full px-3 py-1 text-xs text-charcoal transition shadow-2xs">
+            <span class="relative flex h-2 w-2">
+              <span class="pulse-dot absolute inline-flex h-full w-full rounded-full bg-emerald-600 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
+            </span>
+            <span class="font-medium text-[11px]">Pipeline:</span>
+            <span class="text-[11px] font-mono text-mutedGray font-semibold">5 Stitched</span>
+          </button>
+
+          <!-- Notification Bell -->
+          <button onclick="showToast('Farhan QC logged 24 new Grade-A returns from Unicommerce.')" class="p-1.5 text-mutedGray hover:text-charcoal relative rounded-lg hover:bg-softAlabaster transition">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span class="absolute top-1 right-1 w-1.5 h-1.5 bg-emerald-600 rounded-full"></span>
+          </button>
+
+          <!-- User Avatar Pill (AM for Aditya Menon) -->
+          <div class="w-7 h-7 rounded-full bg-charcoal text-emerald-400 font-bold text-xs flex items-center justify-center font-mono border border-borderGray" title="Aditya Menon (CEO • Breltz)">
+            AM
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN VIEW AREA -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4">
+
+      <!-- ======================================================== -->
+      <!-- VIEW 1: EXECUTIVE & GROWTH COMMAND CENTER                 -->
+      <!-- ======================================================== -->
+      <div id="view-exec" class="view-panel space-y-3 sm:space-y-3.5">
+        
+        <!-- TOP ROW: HERO "NEXT BEST ACTION" + OPERATIONAL SYNC (Command Center Header) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-3.5">
+          
+          <!-- Card 1 (Hero / Next Best Action - Soft Mint #EBF4EE) -->
+          <div class="lg:col-span-8 bg-mintBg border border-mintBorder rounded-xl p-3 sm:p-3.5 shadow-2xs flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-900 font-mono">Next Best Action</span>
+                  <span class="text-[9px] bg-white/80 text-emerald-900 border border-mintBorder px-1.5 py-0.2 rounded font-mono font-medium">High ROI Blocker</span>
+                </div>
+                <div class="flex items-center gap-1 text-[10px] font-mono text-emerald-900">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                  <span>Impact: ₹6.4L/mo</span>
+                </div>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="w-2 h-2 rounded-full bg-amber-500 mt-1 flex-shrink-0"></span>
+                <div>
+                  <h2 class="text-sm sm:text-base font-bold text-charcoal leading-snug">
+                    Reconcile UGC Meta Ads with Grade-A Return Deductions via CAPI Sync
+                  </h2>
+                  <p class="text-xs text-mutedGray mt-0.5 leading-normal">
+                    Riya UGC (34.2% return rate) and Agency Carousel (38.5% return rate) are burning ₹16.7L spend on vanity scale. Activating CAPI offline sync feeds real net-retention into Meta algorithm.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Controls Row -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-mintBorder/70">
+              <div class="flex items-center gap-2.5" id="capiToggleContainer">
+                <!-- Toggle Switch -->
+                <button id="capiSyncToggle" onclick="toggleCapiSync()" class="relative inline-flex h-5 w-10 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 bg-borderSubtle">
+                  <span id="capiToggleThumb" class="translate-x-0 inline-block h-4 w-4 rounded-full bg-white shadow-xs transition duration-200"></span>
+                </button>
+                <div>
+                  <div class="text-xs font-bold text-charcoal flex items-center gap-1.5 leading-tight">
+                    Meta CAPI Return Sync
+                    <span id="capiSyncActiveBadge" class="hidden text-[9px] bg-emerald-800 text-white font-mono px-1.5 py-0.2 rounded font-semibold">Active: ₹6.4L/mo Saved</span>
+                  </div>
+                  <div class="text-[10px] text-mutedGray leading-tight" id="capiToggleSubtext">Offline adjustments: OFF (Baseline)</div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button onclick="jumpToSection('roasMatrixSection')" class="text-xs bg-charcoal hover:bg-charcoalHover text-white px-3 py-1 rounded-lg font-medium transition shadow-2xs flex items-center gap-1">
+                  <span>Open Task</span>
+                  <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 (Operational Sync / Critical Alert - Clean White Card) -->
+          <div class="lg:col-span-4 bg-cardBg border border-borderGray rounded-xl p-3 sm:p-3.5 shadow-2xs flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-mutedGray font-mono">Catalog Alert</span>
+                <span class="text-[9px] bg-rose-50 text-rose-700 border border-rose-200 px-1.5 py-0.2 rounded font-mono font-medium">31.0% Returns</span>
+              </div>
+              <h3 class="text-sm font-bold text-charcoal leading-snug">Myntra Catalog Mismatch</h3>
+              <p class="text-xs text-mutedGray mt-0.5 leading-normal">
+                Myntra is displaying archived Commuter 30L photos with removable sleeve instead of 28L built-in compartment.
+              </p>
+            </div>
+
+            <div class="mt-2 pt-2 border-t border-borderGray flex items-center justify-between gap-2">
+              <span class="text-[11px] text-mutedGray">Drag: <strong class="text-charcoal font-mono">₹1.85L/mo</strong></span>
+              <div class="flex items-center gap-1.5">
+                <button id="myntraSyncBtn" onclick="raiseMyntraSyncTicket()" class="text-xs bg-charcoal hover:bg-charcoalHover text-white px-2.5 py-1 rounded-lg font-medium transition flex items-center gap-1 shadow-2xs">
+                  <i data-lucide="send" class="w-3 h-3"></i><span>Raise Ticket</span>
+                </button>
+                <button onclick="toggleModal('scaleModal', true)" class="text-xs bg-white hover:bg-softAlabaster text-charcoal border border-borderGray px-2.5 py-1 rounded-lg font-medium transition">
+                  Details
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 4 TOP KPI CARDS (BASELINE BY DEFAULT) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+          <!-- KPI 1 -->
+          <div class="bg-cardBg border border-borderGray rounded-xl p-3 sm:p-3.5 shadow-2xs flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-mutedGray">
+                <span class="text-[10px] font-semibold uppercase tracking-wider">Annualized Revenue</span>
+                <div class="p-1.5 rounded-lg bg-[#F3F4F6] text-[#1E2022] border border-[#E5E7EB] flex items-center justify-center">
+                  <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
+                </div>
+              </div>
+              <div class="mt-1 flex items-baseline gap-2">
+                <span class="text-xl sm:text-2xl font-bold text-charcoal tabular-nums">₹38.0 Cr</span>
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#1E2022] bg-[#F3F4F6] px-2 py-0.5 rounded-full border border-[#E5E7EB]">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                  <span>+40% YoY</span>
+                </span>
+              </div>
+            </div>
+            <div class="mt-2.5 pt-2 border-t border-borderGray">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-mutedGray text-[11px]">Hawky Target</span>
+                <span class="font-bold text-charcoal font-mono text-[11px] tabular-nums">₹45.2 Cr</span>
+              </div>
+              <div class="mt-1.5 w-full bg-[#E5E7EB] h-1.5 rounded-full overflow-hidden">
+                <div class="bg-[#1E2022] h-full rounded-full" style="width: 84%"></div>
+              </div>
+              <div class="mt-1.5 text-[10px] text-mutedGray font-mono truncate">
+                40% YoY Growth • Shopify + Unicommerce
+              </div>
+            </div>
+          </div>
+
+          <!-- KPI 2 (Return Rate Baseline: 30.0%) -->
+          <div class="bg-cardBg border border-borderGray rounded-xl p-3 sm:p-3.5 shadow-2xs flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-mutedGray">
+                <span class="text-[10px] font-semibold uppercase tracking-wider">Blended Return Rate</span>
+                <div class="p-1.5 rounded-lg bg-[#F3F4F6] text-[#1E2022] border border-[#E5E7EB] flex items-center justify-center">
+                  <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>
+                </div>
+              </div>
+              <div class="mt-1 flex items-baseline gap-2">
+                <span class="text-xl sm:text-2xl font-bold text-charcoal tabular-nums transition-all" id="kpiReturnRate">30.0%</span>
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#1E2022] bg-[#F3F4F6] px-2 py-0.5 rounded-full border border-[#E5E7EB]" id="kpiReturnBadge">
+                  <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+                  <span>Baseline</span>
+                </span>
+              </div>
+            </div>
+            <div class="mt-2.5 pt-2 border-t border-borderGray">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-mutedGray text-[11px]">Target: &lt;12.0%</span>
+                <span class="font-semibold text-charcoal font-mono text-[11px] tabular-nums" id="kpiReturnDelta">18.0 pts above target</span>
+              </div>
+              <div class="mt-1.5 w-full bg-[#E5E7EB] h-1.5 rounded-full overflow-hidden">
+                <div id="returnRateProgressBar" class="bg-[#1E2022] h-full rounded-full transition-all duration-500" style="width: 75%"></div>
+              </div>
+              <div class="mt-1.5 text-[10px] text-mutedGray font-mono truncate">
+                Myntra 31% • Web 21.5% • COD 17.5% • Amazon 13.5%
+              </div>
+            </div>
+          </div>
+
+          <!-- KPI 3 (Contribution Margin Baseline: 9.0%) -->
+          <div class="bg-cardBg border border-borderGray rounded-xl p-3 sm:p-3.5 shadow-2xs flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-mutedGray">
+                <span class="text-[10px] font-semibold uppercase tracking-wider">Contribution Margin</span>
+                <div class="p-1.5 rounded-lg bg-[#F3F4F6] text-[#1E2022] border border-[#E5E7EB] flex items-center justify-center">
+                  <i data-lucide="pie-chart" class="w-3.5 h-3.5"></i>
+                </div>
+              </div>
+              <div class="mt-1 flex items-baseline gap-2">
+                <span class="text-xl sm:text-2xl font-bold text-charcoal tabular-nums transition-all" id="kpiMargin">9.0%</span>
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#1E2022] bg-[#F3F4F6] px-2 py-0.5 rounded-full border border-[#E5E7EB]" id="kpiMarginBadge">
+                  <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+                  <span>Down from 22%</span>
+                </span>
+              </div>
+            </div>
+            <div class="mt-2.5 pt-2 border-t border-borderGray">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-mutedGray text-[11px]">Hawky Goal</span>
+                <span class="font-bold text-charcoal font-mono text-[11px] tabular-nums">18.0%+</span>
+              </div>
+              <div class="mt-1.5 w-full bg-[#E5E7EB] h-1.5 rounded-full overflow-hidden">
+                <div id="marginProgressBar" class="bg-[#1E2022] h-full rounded-full transition-all duration-500" style="width: 50%"></div>
+              </div>
+              <div class="mt-1.5 text-[10px] text-mutedGray font-mono truncate">
+                Ad Spend Drag: ₹6.4L/mo ad waste
+              </div>
+            </div>
+          </div>
+
+          <!-- KPI 4 -->
+          <div id="transitKpiCard" class="bg-cardBg border border-borderGray rounded-xl p-3 sm:p-3.5 shadow-2xs flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-mutedGray">
+                <span class="text-[10px] font-semibold uppercase tracking-wider">Stuck Reverse Stock</span>
+                <div class="p-1.5 rounded-lg bg-[#F3F4F6] text-[#1E2022] border border-[#E5E7EB] flex items-center justify-center">
+                  <i data-lucide="package-x" class="w-3.5 h-3.5"></i>
+                </div>
+              </div>
+              <div class="mt-1 flex items-baseline gap-2">
+                <span class="text-xl sm:text-2xl font-bold text-charcoal tabular-nums">300 Units</span>
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#1E2022] bg-[#F3F4F6] px-2 py-0.5 rounded-full border border-[#E5E7EB] font-mono">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                  <span>~₹4.8L Locked</span>
+                </span>
+              </div>
+            </div>
+            <div class="mt-2.5 pt-2 border-t border-borderGray">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-mutedGray text-[11px]">QC Grade-A Rate</span>
+                <span class="font-bold text-charcoal font-mono text-[11px] tabular-nums">78% Unused</span>
+              </div>
+              <div class="mt-1.5 w-full bg-[#E5E7EB] h-1.5 rounded-full overflow-hidden">
+                <div class="bg-[#1E2022] h-full rounded-full" style="width: 78%"></div>
+              </div>
+              <div class="mt-1.5 text-[10px] text-mutedGray font-mono truncate">
+                Farhan Bengaluru Hub • 234 Grade-A Units
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TWO-COLUMN SECTION: "MY FOCUS" (ROAS MATRIX) + "DECISION CENTER" (ROOT CAUSES) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-3.5">
+          
+          <!-- LEFT CARD (60%): "My Focus" - Meta Reported vs True Net-ROAS Table -->
+          <div id="roasMatrixSection" class="lg:col-span-7 bg-cardBg border border-borderGray rounded-xl shadow-2xs overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="p-3 px-3.5 border-b border-borderGray flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h3 class="text-sm font-bold text-charcoal">My Focus</h3>
+                    <span class="text-[10px] bg-softAlabaster text-charcoal border border-borderGray px-2 py-0.5 rounded-full font-mono font-medium"># Sneha's Portfolio</span>
+                  </div>
+                  <p class="text-[11px] text-mutedGray mt-0.5">The work that needs your attention: Meta ad spend vs. Unicommerce returns.</p>
+                </div>
+                <select id="campaignSort" onchange="renderCampaignTable()" class="text-xs bg-softAlabaster border border-borderGray rounded-lg px-2.5 py-1 text-charcoal font-medium">
+                  <option value="gap">Sort by ROAS Gap</option>
+                  <option value="spend">Sort by Spend</option>
+                  <option value="return">Sort by Return Rate</option>
+                </select>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs">
+                  <thead class="bg-softAlabaster border-b border-borderGray text-mutedGray font-semibold uppercase text-[10px] tracking-wider">
+                    <tr>
+                      <th class="py-1.5 px-2.5">Campaign & Creative</th>
+                      <th class="py-1.5 px-2">Spend</th>
+                      <th class="py-1.5 px-2">Meta ROAS</th>
+                      <th class="py-1.5 px-2">Return %</th>
+                      <th class="py-1.5 px-2">Net ROAS</th>
+                      <th class="py-1.5 px-2.5 text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="campaignTableBody" class="divide-y divide-borderGray"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="p-2 px-3.5 bg-softAlabaster/50 border-t border-borderGray flex items-center justify-between text-xs">
+              <span class="text-mutedGray text-[11px]">5 active Meta campaigns reconciled with warehouse QC.</span>
+              <button onclick="toggleCapiSync()" class="text-xs font-semibold text-charcoal hover:underline">
+                Simulate CAPI Sync →
+              </button>
+            </div>
+          </div>
+
+          <!-- RIGHT CARD (40%): "Decision Center" - Freshdesk NLP Root Causes -->
+          <div id="rootCausesSection" class="lg:col-span-5 bg-cardBg border border-borderGray rounded-xl p-3 sm:p-3.5 shadow-2xs flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <div>
+                  <h3 class="text-sm font-bold text-charcoal">Decision Center</h3>
+                  <p class="text-[11px] text-mutedGray">Waiting for you · 1,240 Freshdesk tickets NLP-analyzed.</p>
+                </div>
+              </div>
+
+              <div class="my-2">
+                <select id="skuRootCauseFilter" onchange="updateRootCauseChart()" class="w-full text-xs bg-softAlabaster border border-borderGray rounded-lg px-2.5 py-1 text-charcoal font-medium">
+                  <option value="all">All SKUs (Aggregated Freshdesk & QC)</option>
+                  <option value="commuter-black">Commuter 28L (Jet Black)</option>
+                  <option value="commuter-colors">Commuter 28L (Dusty Rose / Sage Green)</option>
+                  <option value="voyager-40l">Voyager 40L (Weekender Travel Pack)</option>
+                </select>
+              </div>
+
+              <!-- Diagnostic Decision Items -->
+              <div class="space-y-1.5 mt-1" id="decisionCenterList">
+                <div class="p-2 rounded-lg border border-borderGray hover:bg-softAlabaster transition flex items-center justify-between">
+                  <div class="flex-1 min-w-0 pr-2">
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+                      <span class="text-xs font-bold text-charcoal">Laptop Fit / Wrong Sleeve</span>
+                    </div>
+                    <div class="text-[10px] text-mutedGray truncate mt-0.5">34% of returns · 16" MacBook strains 15.6" zip</div>
+                  </div>
+                  <button onclick="runDemoStep(2)" class="text-xs bg-white border border-borderGray hover:bg-gray-50 text-charcoal px-2 py-0.5 rounded-lg font-medium transition flex items-center gap-1">
+                    <span>Review</span> <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                  </button>
+                </div>
+
+                <div class="p-2 rounded-lg border border-borderGray hover:bg-softAlabaster transition flex items-center justify-between">
+                  <div class="flex-1 min-w-0 pr-2">
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                      <span class="text-xs font-bold text-charcoal">Color Filter in Reels</span>
+                    </div>
+                    <div class="text-[10px] text-mutedGray truncate mt-0.5">27% of returns · Dusty Rose looks brown in sunset LUT</div>
+                  </div>
+                  <button onclick="switchView('view-guardrail'); applyGuardrailPreset('ananyaSunset');" class="text-xs bg-white border border-borderGray hover:bg-gray-50 text-charcoal px-2 py-0.5 rounded-lg font-medium transition flex items-center gap-1">
+                    <span>Review</span> <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                  </button>
+                </div>
+
+                <div class="p-2 rounded-lg border border-borderGray hover:bg-softAlabaster transition flex items-center justify-between">
+                  <div class="flex-1 min-w-0 pr-2">
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                      <span class="text-xs font-bold text-charcoal">Multi-Color Bracketing</span>
+                    </div>
+                    <div class="text-[10px] text-mutedGray truncate mt-0.5">19% of returns · Ordered 2 colors to pick one</div>
+                  </div>
+                  <button onclick="runDemoStep(3)" class="text-xs bg-white border border-borderGray hover:bg-gray-50 text-charcoal px-2 py-0.5 rounded-lg font-medium transition flex items-center gap-1">
+                    <span>Review</span> <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Customer Verbatim Box -->
+            <div class="mt-2 pt-1.5 border-t border-borderGray">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-mutedGray mb-0.5 flex items-center justify-between">
+                <span>Customer Verbatim:</span>
+                <span class="font-mono text-[9px] bg-softAlabaster px-1 py-0.2 rounded border border-borderGray font-medium" id="ticketSnippetId">Ticket #FD-4418</span>
+              </div>
+              <p class="text-[11px] italic text-charcoal bg-softAlabaster p-1.5 rounded border border-borderGray" id="ticketSnippetText">
+                "My 16-inch Dell doesn't fit without straining the zip. Your ad carousel claimed 'Fits up to 16-inch laptops'!"
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- CHARTS SECTION: ROAS COMPARISON BAR CHART & PDP QUICK-WIN -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Chart 1: Grouped Bar Chart -->
+          <div class="lg:col-span-8 bg-cardBg border border-borderGray rounded-xl p-4 shadow-2xs">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-mutedGray font-mono">Vanity vs True Net ROAS</span>
+                <h3 class="text-sm font-bold text-charcoal">Meta Reported ROAS vs. True Net-ROAS</h3>
+              </div>
+              <div class="flex items-center gap-3 text-xs">
+                <span class="flex items-center gap-1 text-mutedGray"><span class="w-2.5 h-2.5 bg-borderSubtle rounded-xs"></span> Meta Reported</span>
+                <span class="flex items-center gap-1 text-charcoal font-bold"><span class="w-2.5 h-2.5 bg-charcoal rounded-xs"></span> True Net ROAS</span>
+              </div>
+            </div>
+            <div class="h-60 w-full relative"><canvas id="roasChart"></canvas></div>
+          </div>
+
+          <!-- PDP Quick-Win Card -->
+          <div class="lg:col-span-4 bg-cardBg border-l-4 border-l-emerald-600 border border-borderGray rounded-xl p-4 shadow-2xs flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[10px] font-mono font-bold text-emerald-800 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">PDP UX Fix</span>
+                <span class="text-xs text-mutedGray">Potential: <strong class="text-emerald-700">-4.2% Return Rate</strong></span>
+              </div>
+              <h4 class="text-sm font-bold text-charcoal mt-1">Website Size Guide PDF (&lt;3% Open Rate)</h4>
+              <p class="text-xs text-mutedGray mt-2 leading-relaxed">
+                Amazon return rate is 13.5% vs Website 21.5% because Amazon shows human-scale comparison graphics rather than an unread technical PDF.
+              </p>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-borderGray flex items-center justify-between">
+              <span class="text-xs text-mutedGray font-mono" id="pdpStatusBadge">Desktop + Mobile</span>
+              <button onclick="toggleModal('scaleModal', true)" id="pdpPreviewModalBtn" class="text-xs bg-white hover:bg-softAlabaster text-charcoal border border-borderGray px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1 shadow-2xs">
+                <i data-lucide="eye" class="w-3.5 h-3.5"></i><span>Preview Modal</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- VIEW 2: PRE-LAUNCH CREATIVE & LISTING GUARDRAIL           -->
+      <!-- ======================================================== -->
+      <div id="view-guardrail" class="view-panel hidden space-y-5">
+        
+        <div class="bg-cardBg border border-borderGray rounded-xl p-4 shadow-2xs flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-mutedGray">FDE AI Validator</span>
+              <span class="text-[10px] bg-charcoal text-white px-2 py-0.5 rounded font-mono font-semibold">Sneha & Agency Pre-Flight</span>
+            </div>
+            <h1 class="text-lg font-bold text-charcoal mt-0.5">Pre-Launch Creative & Listing Guardrail</h1>
+            <p class="text-xs text-mutedGray">Simulates Sneha's weekly creative review. Benchmarks ad copy and visual filters against Shopify Product Truth.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-xs text-mutedGray font-medium">Presets:</span>
+            <button onclick="applyGuardrailPreset('agency16')" class="text-xs bg-white hover:bg-softAlabaster px-2.5 py-1 rounded-lg border border-borderGray text-charcoal font-medium transition">Agency 16" Claim</button>
+            <button onclick="applyGuardrailPreset('ananyaSunset')" class="text-xs bg-white hover:bg-softAlabaster px-2.5 py-1 rounded-lg border border-borderGray text-charcoal font-medium transition">Ananya Sunset Reel</button>
+            <button onclick="applyGuardrailPreset('riyaPetite')" class="text-xs bg-white hover:bg-softAlabaster px-2.5 py-1 rounded-lg border border-borderGray text-charcoal font-medium transition">Riya 13" Illusion</button>
+            <button onclick="applyGuardrailPreset('compliant')" class="text-xs bg-charcoal text-white px-2.5 py-1 rounded-lg font-medium transition shadow-2xs">Compliant</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Left: Guardrail Input Form -->
+          <div class="lg:col-span-5 bg-cardBg border border-borderGray rounded-xl p-5 shadow-2xs space-y-4">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-charcoal">Creative Under Review</h2>
+            
+            <div>
+              <label class="block text-xs font-semibold text-charcoal mb-1">Target Product SKU</label>
+              <select id="guardrailSkuSelect" onchange="updateSkuTruthCard()" class="w-full text-xs bg-softAlabaster border border-borderGray rounded-lg p-2 text-charcoal font-medium">
+                <option value="commuter-black">Commuter 28L — Jet Black</option>
+                <option value="commuter-rose">Commuter 28L — Dusty Rose</option>
+                <option value="commuter-sage">Commuter 28L — Sage Green</option>
+                <option value="voyager-40l">Voyager 40L — Slate Travel Pack</option>
+              </select>
+            </div>
+
+            <!-- Shopify Ground Truth Card -->
+            <div class="p-3 bg-mintBg border border-mintBorder rounded-lg text-xs space-y-1" id="shopifyTruthCard">
+              <div class="flex items-center justify-between font-bold text-charcoal">
+                <span class="flex items-center gap-1.5 text-emerald-950 font-mono text-[11px]">
+                  <i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-700"></i> Shopify Product Truth Specs
+                </span>
+                <span class="text-[9px] bg-white text-emerald-900 border border-mintBorder px-1.5 py-0.2 rounded font-mono">Live Sync</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2 pt-2 text-[11px]">
+                <div><span class="text-mutedGray">Max Laptop Spec:</span> <strong class="text-charcoal font-mono" id="truthMaxLaptop">15.6 Inches</strong></div>
+                <div><span class="text-mutedGray">True Color Tone:</span> <strong class="text-charcoal font-mono" id="truthColor">Jet Black (#1A1A1A)</strong></div>
+                <div><span class="text-mutedGray">Volume / Profile:</span> <strong class="text-charcoal font-mono" id="truthVolume">28 Liters</strong></div>
+                <div><span class="text-mutedGray">Compartments:</span> <strong class="text-charcoal truncate block" id="truthCompartments">Dual Sleeve + Rear Secret</strong></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-xs font-semibold text-charcoal mb-1">
+                <label>Ad Headline / Overlay Copy</label>
+                <span class="text-[10px] text-mutedGray font-mono" id="charCount">38 chars</span>
+              </div>
+              <textarea id="guardrailCopyInput" rows="3" class="w-full text-xs bg-softAlabaster border border-borderGray rounded-lg p-2.5 text-charcoal focus:bg-white focus:outline-none focus:border-charcoal transition" oninput="updateCharCount()">Fits up to 16-inch MacBook Pro easily!</textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-charcoal mb-1">Visual / Camera Filter Preset</label>
+              <select id="guardrailFilterSelect" class="w-full text-xs bg-softAlabaster border border-borderGray rounded-lg p-2 text-charcoal font-medium">
+                <option value="sunset">Warm Sunset / Golden Hour Reel (+32% Amber Tint)</option>
+                <option value="wideangle">Petite Creator 0.5x Wide-Angle (Scale Distorted)</option>
+                <option value="studio">Studio Neutral 5500K True Light (Spec Compliant)</option>
+              </select>
+            </div>
+
+            <button onclick="runGuardrailAudit()" class="w-full bg-charcoal hover:bg-charcoalHover text-white py-2.5 px-4 rounded-lg font-semibold text-xs transition flex items-center justify-center gap-2 shadow-xs">
+              <div class="w-4 h-4 rounded overflow-hidden bg-black flex items-center justify-center flex-shrink-0">
+                <img src="hawky-logo.jpg" alt="Hawky" class="w-full h-full object-cover">
+              </div>
+              <span>Run Hawky.ai Guardrail Check</span>
+            </button>
+          </div>
+
+          <!-- Right: Audit Output Panel -->
+          <div class="lg:col-span-7 bg-cardBg border border-borderGray rounded-xl p-5 shadow-2xs space-y-4">
+            <div class="flex items-center justify-between border-b border-borderGray pb-3">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-mutedGray">Automated Evaluation</span>
+                <h3 class="text-sm font-bold text-charcoal">Pre-Flight Assessment Output</h3>
+              </div>
+              <div id="riskBadgeContainer">
+                <span class="text-xs font-bold uppercase px-2.5 py-1 rounded-full bg-rose-50 text-rose-800 border border-rose-200" id="guardrailRiskBadge">High Return Risk</span>
+              </div>
+            </div>
+
+            <!-- Predicted Return Risk Gauge -->
+            <div class="p-3.5 bg-softAlabaster rounded-xl border border-borderGray">
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <span class="font-semibold text-charcoal">Predicted Cohort Return Rate:</span>
+                <span class="text-base font-bold font-mono text-rose-700" id="predictedReturnRateText">36.5%</span>
+              </div>
+              <div class="w-full bg-borderGray h-2 rounded-full overflow-hidden">
+                <div id="riskGaugeBar" class="bg-rose-600 h-full transition-all duration-500" style="width: 78%"></div>
+              </div>
+              <div class="flex items-center justify-between text-[10px] text-mutedGray mt-1 font-mono">
+                <span>Hawky Target: &lt;12%</span>
+                <span id="riskExcessText">+24.5% Above Threshold</span>
+              </div>
+            </div>
+
+            <!-- SIMULATED MULTIMODAL VISION & OCR SCAN PREVIEW -->
+            <div id="visionAuditBox" class="p-3 bg-warmBg border border-borderGray rounded-xl text-xs space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-[10px] uppercase tracking-wider text-charcoal flex items-center gap-1.5 font-mono">
+                  <i data-lucide="scan" class="w-3.5 h-3.5 text-emerald-700"></i> Simulated Multimodal Vision & OCR Frame Audit
+                </span>
+                <span class="text-[9px] bg-white border border-borderGray text-mutedGray px-1.5 py-0.2 rounded font-mono">30 FPS Ingestion</span>
+              </div>
+              <div class="font-mono text-[11px] bg-white p-2.5 rounded-lg border border-borderGray text-charcoal space-y-1.5" id="visionAuditContent">
+                <div class="flex items-center justify-between text-mutedGray">
+                  <span>Frame 0:03 OCR Scan:</span>
+                  <span class="text-rose-700 font-bold">Spec Delta: +0.4" Over Max</span>
+                </div>
+                <div class="text-charcoal font-semibold">Detected Overlay Text: "16-inch MacBook Pro easily!"</div>
+                <div class="text-[10px] text-mutedGray">Commuter 28L spec is 15.6". 16" causes zip teeth stress and 38.5% return rate.</div>
+              </div>
+            </div>
+
+            <!-- Specific Violations List -->
+            <div>
+              <h4 class="text-xs font-bold text-charcoal uppercase tracking-wider mb-2">Detected Discrepancies</h4>
+              <div class="space-y-2" id="guardrailViolationsList">
+                <div class="p-2.5 rounded-lg border border-rose-200 bg-rose-50 text-xs text-rose-900 flex items-start gap-2">
+                  <i data-lucide="alert-circle" class="w-4 h-4 text-rose-700 flex-shrink-0 mt-0.5"></i>
+                  <div>
+                    <strong>Spec Mismatch (Laptop Sizing):</strong> Ad claims "16-inch MacBook", but Commuter 28L physical sleeve is built for 15.6". Causes 34% of customer complaints.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Suggested Fix -->
+            <div class="p-3 bg-mintBg border border-mintBorder rounded-xl space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-emerald-950 flex items-center gap-1.5">
+                  <i data-lucide="check-check" class="w-4 h-4 text-emerald-700"></i> Auto-Suggested Compliant Copy & Fix
+                </span>
+                <button onclick="applySuggestedCopy()" class="text-[10px] bg-white border border-mintBorder text-emerald-900 hover:bg-emerald-50 px-2 py-0.5 rounded font-medium transition">
+                  Apply to Input
+                </button>
+              </div>
+              <p class="text-xs font-mono bg-white p-2 rounded border border-mintBorder text-charcoal" id="guardrailSuggestedCopy">
+                "Engineered for up to 15.6-inch tech. Concealed back compartment for effortless commute."
+              </p>
+              <p class="text-[11px] text-emerald-900" id="guardrailPdpRecommendation">
+                Recommendation: Add studio swatch comparison modal on PDP to neutralize warm LUT return rate.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- VIEW 3: SMART CUSTOMER RETURN & INTERCEPTION PORTAL       -->
+      <!-- ======================================================== -->
+      <div id="view-portal" class="view-panel hidden space-y-5">
+        
+        <div class="bg-cardBg border border-borderGray rounded-xl p-4 shadow-2xs flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-mutedGray">Customer Retention Portal</span>
+              <span class="text-[10px] bg-charcoal text-white px-2 py-0.5 rounded font-mono font-semibold">Pooja (CX Lead) View</span>
+            </div>
+            <h1 class="text-lg font-bold text-charcoal mt-0.5">Smart Customer Return & Interception Portal</h1>
+            <p class="text-xs text-mutedGray">Replaces generic "Didn't like the product" dropdown with diagnostic flows that deflect returns and solve customer confusion in real time.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-mutedGray font-medium whitespace-nowrap">Simulate Order:</span>
+            <div class="flex items-center gap-1.5 flex-nowrap overflow-x-auto" id="orderSelectorButtons"></div>
+          </div>
+        </div>
+
+        <!-- 2-Column Grid: Customer Portal (Left) & CX Retention Monitor (Right) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+          
+          <!-- Left Column (lg:col-span-7) — Customer-Facing Smart Return Widget -->
+          <div class="lg:col-span-7 bg-cardBg border border-borderGray rounded-2xl shadow-xs overflow-hidden">
+            
+            <!-- Mock Customer Header -->
+            <div class="bg-softAlabaster p-4 border-b border-borderGray flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div id="orderThumbContainer" class="w-10 h-10 rounded-xl bg-charcoal text-emerald-400 flex items-center justify-center shadow-xs border border-charcoalBorder flex-shrink-0"></div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-bold text-sm text-charcoal" id="portalCustomerName">Rahul S.</span>
+                    <span class="text-[10px] font-mono bg-white border border-borderGray px-1.5 py-0.2 rounded" id="portalOrderId">#BR-8841</span>
+                  </div>
+                  <div class="text-xs text-mutedGray" id="portalItemName">Breltz Commuter 28L (Jet Black)</div>
+                </div>
+              </div>
+              <div class="text-right">
+                <span class="text-[10px] bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-full font-medium">Delivered 2 days ago</span>
+                <div class="text-[10px] text-mutedGray mt-0.5">Return Window: 5 days left</div>
+              </div>
+            </div>
+
+            <!-- Step Progress -->
+            <div class="p-3.5 border-b border-borderGray bg-warmBg flex items-center justify-between text-xs text-mutedGray">
+              <span class="font-semibold text-charcoal flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-full bg-charcoal text-white flex items-center justify-center text-[10px]">1</span>
+                <span>Select Diagnostic Reason</span>
+              </span>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-borderSubtle"></i>
+              <span class="flex items-center gap-1.5 text-mutedGray font-medium" id="step2Label">
+                <span id="step2Circle" class="w-5 h-5 rounded-full bg-borderSubtle text-charcoal flex items-center justify-center text-[10px] font-bold">2</span>
+                <span>Intelligent Resolution</span>
+              </span>
+            </div>
+
+            <!-- Interactive Steps Container -->
+            <div class="p-5 space-y-4">
+              
+              <!-- Step 1: Specific Reasons (Replaces broken generic dropdown) -->
+              <div id="step-reason-select" class="space-y-3">
+                <label class="block text-xs font-bold uppercase tracking-wider text-mutedGray">
+                  Why would you like to return this bag?
+                </label>
+                
+                <div class="grid grid-cols-1 gap-2" id="diagnosticReasonOptions"></div>
+              </div>
+
+              <!-- Step 2: Intelligent Interception Card (Dynamic) -->
+              <div id="interceptionResultCard" class="hidden space-y-4 pt-3 border-t border-borderGray"></div>
+
+            </div>
+
+            <!-- Portal Footer Stats (Unit-Economics Callout) -->
+            <div class="bg-softAlabaster p-3 border-t border-borderGray flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 text-xs text-mutedGray">
+              <span class="flex items-center gap-1.5 text-charcoal font-medium">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600 flex-shrink-0"></i>
+                <span>1 Deflection = <strong class="text-charcoal font-mono">₹3,200 Retained</strong> + <strong class="text-charcoal font-mono">₹160 Reverse Pickup Saved</strong></span>
+              </span>
+              <span class="font-mono text-[11px] text-charcoal flex-shrink-0">
+                Hawky Deflection Rate: <strong class="text-emerald-700">41.8%</strong>
+              </span>
+            </div>
+          </div>
+
+          <!-- Right Column (lg:col-span-5) — Live CX Retention & FDE Sync Monitor (For Pooja) -->
+          <div class="lg:col-span-5 space-y-4">
+            
+            <!-- Card 1: Live Session Impact (2x2 Mini KPI Grid) -->
+            <div class="bg-cardBg border border-borderGray rounded-xl p-4 shadow-2xs">
+              <div class="flex items-center justify-between border-b border-borderGray pb-2.5">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-8 h-8 rounded-lg overflow-hidden bg-black flex items-center justify-center border border-borderGray flex-shrink-0 shadow-2xs">
+                    <img src="hawky-logo.jpg" alt="Hawky.ai" class="w-full h-full object-cover">
+                  </div>
+                  <div>
+                    <div class="text-[10px] font-mono uppercase tracking-wider text-mutedGray font-semibold">CX Retention Station</div>
+                    <h3 class="text-sm font-bold text-charcoal">Live Session Impact</h3>
+                  </div>
+                </div>
+                <span class="text-[10px] font-mono bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-full font-medium">Real-Time Telemetry</span>
+              </div>
+
+              <!-- 2x2 Mini KPI Grid -->
+              <div class="grid grid-cols-2 gap-2.5 mt-3">
+                <!-- KPI 1 -->
+                <div class="p-3 rounded-lg border border-borderGray bg-softAlabaster">
+                  <div class="text-[10px] font-bold text-mutedGray uppercase tracking-wider">Deflected Returns</div>
+                  <div class="mt-1 flex items-baseline gap-1.5">
+                    <span class="text-2xl font-bold text-charcoal font-mono" id="counterIntercepted">14</span>
+                    <span class="text-[10px] text-emerald-700 font-semibold bg-emerald-50 px-1 py-0.2 rounded border border-emerald-200">+3 today</span>
+                  </div>
+                  <div class="text-[10px] text-mutedGray mt-0.5">Grade-A units kept</div>
+                </div>
+
+                <!-- KPI 2 -->
+                <div class="p-3 rounded-lg border border-borderGray bg-softAlabaster">
+                  <div class="text-[10px] font-bold text-mutedGray uppercase tracking-wider">Revenue Retained</div>
+                  <div class="mt-1 flex items-baseline gap-1.5">
+                    <span class="text-2xl font-bold text-charcoal font-mono" id="counterRevenue">₹47,600</span>
+                  </div>
+                  <div class="text-[10px] text-mutedGray mt-0.5">Direct GMV preserved</div>
+                </div>
+
+                <!-- KPI 3 -->
+                <div class="p-3 rounded-lg border border-borderGray bg-softAlabaster">
+                  <div class="text-[10px] font-bold text-mutedGray uppercase tracking-wider">Reverse Pickup Saved</div>
+                  <div class="mt-1 flex items-baseline gap-1.5">
+                    <span class="text-2xl font-bold text-charcoal font-mono" id="counterLogistics">₹2,240</span>
+                    <span class="text-[10px] text-mutedGray font-mono">@ ₹160/ea</span>
+                  </div>
+                  <div class="text-[10px] text-mutedGray mt-0.5">Transit & restock voided</div>
+                </div>
+
+                <!-- KPI 4 -->
+                <div class="p-3 rounded-lg border border-borderGray bg-softAlabaster">
+                  <div class="text-[10px] font-bold text-mutedGray uppercase tracking-wider">Dropdown Replacement</div>
+                  <div class="mt-1 flex items-baseline gap-1.5">
+                    <span class="text-2xl font-bold text-charcoal font-mono">94%</span>
+                    <span class="text-[10px] text-emerald-700 font-semibold bg-emerald-50 px-1 py-0.2 rounded border border-emerald-200">Clarity</span>
+                  </div>
+                  <div class="text-[10px] text-mutedGray mt-0.5">vs 52% generic dropdown</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: Live FDE Event Stream (Unicommerce + Freshdesk + Meta CAPI) -->
+            <div class="bg-cardBg border border-borderGray rounded-xl p-4 shadow-2xs">
+              <div class="flex items-center justify-between border-b border-borderGray pb-2.5">
+                <div>
+                  <div class="text-[10px] font-mono uppercase tracking-wider text-mutedGray font-semibold">Automated Webhooks</div>
+                  <h3 class="text-sm font-bold text-charcoal">Live FDE Event Stream</h3>
+                </div>
+                <span class="inline-flex items-center gap-1 text-[10px] bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-full font-mono font-medium">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                  Unicommerce + CAPI
+                </span>
+              </div>
+
+              <!-- Stream Container -->
+              <div id="fdeEventStreamContainer" class="space-y-2 mt-3 max-h-[340px] overflow-y-auto pr-1">
+                <!-- Stream Event 1 -->
+                <div class="p-2.5 rounded-lg border border-borderGray bg-softAlabaster hover:border-charcoal/30 transition text-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold font-mono text-charcoal text-[11px]">Order #BR-8819 • Pooja G. (BLR)</span>
+                    <span class="text-[10px] text-mutedGray">12m ago</span>
+                  </div>
+                  <div class="text-charcoal text-[11px] font-medium mt-1">Laptop Fit → Viewed Padded Sleeve Guide → Kept Bag</div>
+                  <div class="flex items-center justify-between mt-1.5 pt-1.5 border-t border-borderGray/60 text-[10px]">
+                    <span class="font-mono text-emerald-700 font-semibold bg-emerald-50 px-1.5 py-0.2 rounded border border-emerald-200">Synced to Unicommerce & CAPI</span>
+                    <span class="font-mono text-charcoal font-semibold">+₹3,200 Retained</span>
+                  </div>
+                </div>
+
+                <!-- Stream Event 2 -->
+                <div class="p-2.5 rounded-lg border border-borderGray bg-softAlabaster hover:border-charcoal/30 transition text-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold font-mono text-charcoal text-[11px]">Order #BR-8804 • Sameer T. (BOM)</span>
+                    <span class="text-[10px] text-mutedGray">34m ago</span>
+                  </div>
+                  <div class="text-charcoal text-[11px] font-medium mt-1">Dusty Rose Reel Drift → Instant Swap to Jet Black</div>
+                  <div class="flex items-center justify-between mt-1.5 pt-1.5 border-t border-borderGray/60 text-[10px]">
+                    <span class="font-mono text-emerald-700 font-semibold bg-emerald-50 px-1.5 py-0.2 rounded border border-emerald-200">Synced to Unicommerce & CAPI</span>
+                    <span class="font-mono text-charcoal font-semibold">+₹3,200 Retained</span>
+                  </div>
+                </div>
+
+                <!-- Stream Event 3 -->
+                <div class="p-2.5 rounded-lg border border-borderGray bg-softAlabaster hover:border-charcoal/30 transition text-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold font-mono text-charcoal text-[11px]">Order #BR-8791 • Karthik S. (PNQ)</span>
+                    <span class="text-[10px] text-mutedGray">1h 05m ago</span>
+                  </div>
+                  <div class="text-charcoal text-[11px] font-medium mt-1">2-Bag Bracketing → Accepted ₹450 Keep-Both Cashback</div>
+                  <div class="flex items-center justify-between mt-1.5 pt-1.5 border-t border-borderGray/60 text-[10px]">
+                    <span class="font-mono text-emerald-700 font-semibold bg-emerald-50 px-1.5 py-0.2 rounded border border-emerald-200">Synced to Unicommerce & CAPI</span>
+                    <span class="font-mono text-charcoal font-semibold">+₹5,950 Retained</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="mt-auto border-t border-borderGray bg-white py-3 px-6 text-xs text-mutedGray flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <div class="w-4 h-4 rounded overflow-hidden bg-black flex items-center justify-center flex-shrink-0">
+          <img src="hawky-logo.jpg" alt="Hawky.ai" class="w-full h-full object-cover">
+        </div>
+        <span class="font-bold text-charcoal">Hawky.ai</span>
+        <span>•</span>
+        <span>FDE Commerce Intelligence Suite for Breltz Bags</span>
+      </div>
+      <div class="flex items-center gap-4 text-[11px]">
+        <span>Shopify + Unicommerce + Freshdesk + Meta CAPI</span>
+        <button onclick="toggleModal('pipelineModal', true)" class="text-charcoal hover:underline font-medium">Architecture Spec</button>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- MODALS                                                       -->
+  <!-- ============================================================ -->
+
+  <!-- PIPELINE MODAL -->
+  <div id="pipelineModal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+    <div class="bg-cardBg border border-borderGray rounded-2xl max-w-xl w-full p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-borderGray pb-3">
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded-lg overflow-hidden bg-black flex items-center justify-center border border-borderGray flex-shrink-0">
+            <img src="hawky-logo.jpg" alt="Hawky.ai Logo" class="w-full h-full object-cover">
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-charcoal">FDE Multi-Source Data Pipeline</h3>
+            <p class="text-xs text-mutedGray">How Breltz Bags stitched 5 siloed systems into one truth engine</p>
+          </div>
+        </div>
+        <button onclick="toggleModal('pipelineModal', false)" class="text-mutedGray hover:text-charcoal p-1">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3 text-xs" id="pipelineStreamsContainer"></div>
+
+      <div class="p-3 bg-mintBg border border-mintBorder rounded-xl text-xs text-emerald-950">
+        <strong>The FDE Difference:</strong> Previously, Sneha saw 4.9x ROAS on Meta while Farhan in Bhiwandi warehouse was drowning in 34% returns. Hawky connects Unicommerce QC directly to Meta CAPI to penalize deceptive scale.
+      </div>
+
+      <div class="text-right">
+        <button onclick="toggleModal('pipelineModal', false)" class="text-xs bg-charcoal text-white px-4 py-2 rounded-lg font-medium transition hover:bg-charcoalHover">
+          Close Spec
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HUMAN-SCALE GRAPHIC MODAL -->
+  <div id="scaleModal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+    <div class="bg-cardBg border border-borderGray rounded-2xl max-w-3xl w-full p-5 sm:p-6 shadow-xl space-y-4 max-h-[92vh] overflow-y-auto">
+      
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between border-b border-borderGray pb-3">
+        <div>
+          <span class="text-[10px] font-mono uppercase tracking-wider text-mutedGray font-bold">PDP UX Benchmarking • Breltz.in vs. Amazon</span>
+          <h3 class="text-sm sm:text-base font-bold text-charcoal mt-0.5">Website Size Guide PDF vs. Human-Scale Proportion Fix</h3>
+        </div>
+        <button onclick="toggleModal('scaleModal', false)" class="text-mutedGray hover:text-charcoal p-1">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Comparison Grid (Current vs Recommended) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        
+        <!-- Left Side ("Current Website — 21.5% Returns") -->
+        <div class="p-4 rounded-xl border border-rose-200 bg-rose-50/20 space-y-3 flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[9px] font-mono font-bold uppercase bg-rose-100 text-rose-800 border border-rose-300 px-2 py-0.5 rounded">Current Website • 21.5% Returns</span>
+              <span class="text-[10px] text-mutedGray font-mono">&lt;3% Open Rate</span>
+            </div>
+            <div>
+              <h4 class="text-xs font-bold text-charcoal">Dimensions Hidden in Text Tab</h4>
+              <p class="text-[11px] text-mutedGray mt-0.5">Abstract numbers in an unclicked collapsible tab leave shoppers guessing bag scale.</p>
+            </div>
+
+            <!-- Mock PDP Tabs & Unread PDF Link -->
+            <div class="p-3 bg-white rounded-lg border border-borderGray space-y-2 text-xs">
+              <div class="flex border-b border-borderGray text-[10px] font-medium text-mutedGray pb-1 gap-3">
+                <span>Description</span>
+                <span class="text-charcoal font-bold border-b border-charcoal pb-1 -mb-1">Dimensions</span>
+                <span>Reviews (128)</span>
+              </div>
+              <div class="text-[10px] text-mutedGray font-mono space-y-0.5 pt-1">
+                <div>Exterior: 48 cm × 32 cm × 18 cm</div>
+                <div>Internal Capacity: 28,000 cm³ (28 Liters)</div>
+              </div>
+              <div class="p-2 rounded border border-dashed border-rose-300 bg-rose-50/50 flex items-center justify-between">
+                <div class="flex items-center gap-1.5 text-[11px] text-charcoal font-medium">
+                  <i data-lucide="file-text" class="w-3.5 h-3.5 text-rose-600"></i>
+                  <span>Download Size_Guide.pdf</span>
+                </div>
+                <span class="text-[9px] font-mono text-rose-700 font-semibold">&lt;3% Opened</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-[10px] text-rose-800 bg-rose-50 border border-rose-200 p-2 rounded-lg leading-tight">
+            <strong>The Root Cause:</strong> Shoppers buy based on petite influencer reels, assume the 28L holds their 16" laptop or looks compact, and trigger Grade-A returns upon delivery.
+          </div>
+        </div>
+
+        <!-- Right Side ("Recommended PDP — Amazon 13.5% Benchmark") -->
+        <div class="p-4 rounded-xl border border-emerald-300 bg-emerald-50/20 space-y-3 flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[9px] font-mono font-bold uppercase bg-emerald-100 text-emerald-900 border border-emerald-300 px-2 py-0.5 rounded">Recommended PDP • Amazon 13.5% Benchmark</span>
+              <span class="text-[10px] text-emerald-800 font-mono font-semibold">-4.2% Return Rate</span>
+            </div>
+            <div>
+              <h4 class="text-xs font-bold text-charcoal">Visual Proportion & Tolerance Graphic</h4>
+              <p class="text-[11px] text-mutedGray mt-0.5">Direct visual benchmarking removes scale illusions before checkout.</p>
+            </div>
+
+            <!-- Human-Scale Proportion Graphic (5'4" vs 6'0") -->
+            <div class="p-2.5 bg-white rounded-lg border border-borderGray">
+              <div class="text-[10px] font-bold text-mutedGray uppercase tracking-wider mb-2 text-center">Interactive Human-Scale Comparison</div>
+              <div class="flex items-end justify-center gap-5 py-2 border-b border-borderGray">
+                <div class="text-center">
+                  <div class="h-20 w-8 bg-borderSubtle mx-auto rounded-t flex items-center justify-center text-[9px] text-charcoal font-semibold">5'4"</div>
+                  <div class="text-[9px] text-mutedGray mt-0.5 font-mono">162 cm</div>
+                </div>
+                <div class="text-center">
+                  <div class="h-12 w-9 bg-charcoal text-white mx-auto rounded-md flex items-center justify-center font-mono text-[9px] font-bold shadow-xs">28L</div>
+                  <div class="text-[9px] text-charcoal font-semibold mt-0.5">Commuter</div>
+                </div>
+                <div class="text-center">
+                  <div class="h-28 w-8 bg-borderSubtle mx-auto rounded-t flex items-center justify-center text-[9px] text-charcoal font-semibold">6'0"</div>
+                  <div class="text-[9px] text-mutedGray mt-0.5 font-mono">183 cm</div>
+                </div>
+              </div>
+              
+              <!-- 15.6" Max Laptop Tolerance Diagram -->
+              <div class="pt-2 flex items-center justify-between text-[10px]">
+                <span class="flex items-center gap-1 font-semibold text-charcoal">
+                  <i data-lucide="laptop" class="w-3.5 h-3.5 text-emerald-700"></i>
+                  <span>Laptop Sleeve Tolerance:</span>
+                </span>
+                <span class="font-mono text-emerald-800 font-bold bg-emerald-50 px-1.5 py-0.2 rounded border border-emerald-200">15.6" Max Zip Fit</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-[10px] text-emerald-900 bg-emerald-50 border border-emerald-200 p-2 rounded-lg leading-tight">
+            <strong>The Solution:</strong> Amazon shoppers see this graphic directly in the media gallery. Adding it to Breltz.in PDP eliminates ₹2.1L/mo in sizing confusion returns.
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="flex flex-col sm:flex-row items-center justify-between pt-2 border-t border-borderGray gap-2">
+        <span class="text-xs text-mutedGray font-mono">Projected Impact: <strong class="text-emerald-700 font-bold">-4.2% Blended Return Rate</strong> (₹2.1L/mo saved)</span>
+        <div class="flex items-center gap-2">
+          <button onclick="toggleModal('scaleModal', false)" class="text-xs bg-white hover:bg-softAlabaster text-charcoal border border-borderGray px-3 py-2 rounded-lg font-medium transition">
+            Close
+          </button>
+          <button onclick="applyShopifyPdpThemeFix()" id="deployPdpBtn" class="text-xs bg-charcoal hover:bg-charcoalHover text-white px-4 py-2 rounded-lg font-semibold transition flex items-center gap-1.5 shadow-2xs">
+            <i data-lucide="arrow-right-circle" class="w-3.5 h-3.5 text-emerald-400"></i>
+            <span>Apply to Shopify PDP</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ============================================================ -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                 -->
+  <!-- ============================================================ -->
+  <script>
+    // State definition (capiSyncActive: false by default)
+    const appState = {
+      capiSyncActive: false,
+      selectedCustomer: 'rahul',
+      selectedCampaign: 'camp-agency',
+      activeView: 'view-exec',
+      counters: { intercepted: 14, revenue: 47600, logistics: 2240 },
+      campaigns: [
+        { id: 'camp-riya', name: 'Commuter 28L — Riya UGC ("What\'s in my bag" 13" Air)', tag: 'Code: RIYA15', code: 'RIYA15', spend: 9.5, metaRoas: 4.9, returnRate: 34.2, trueRoas: 1.8, aiFlag: 'Scale Illusion (Petite framing + 13" laptop)', action: 'Cap & Add Overlay', severity: 'critical', ticketId: 'Ticket #FD-4322', ticketText: '"Watched Riya\'s \'What\'s in my bag\' reel carrying a 13-inch Air. Tried fitting my 15-inch laptop with a tiffin box and the bag wouldn\'t zip!"' },
+        { id: 'camp-agency', name: 'Commuter 28L — Agency Carousel ("Fits up to 16-inch laptops")', tag: 'UTM: meta_carousel_16', code: 'meta_carousel_16', spend: 7.2, metaRoas: 4.5, returnRate: 38.5, trueRoas: 1.5, aiFlag: 'Spec Mismatch (Bag is 15.6", 16" strains zip)', action: 'Pause & Fix Copy', severity: 'critical', ticketId: 'Ticket #FD-4418', ticketText: '"My 16-inch Dell laptop doesn\'t fit without straining the zip. Your ad carousel explicitly claimed \'Fits up to 16-inch laptops\'!"' },
+        { id: 'camp-ananya', name: 'Commuter 28L Dusty Rose — Ananya Goa Sunset Reel', tag: 'Code: ANANYA15', code: 'ANANYA15', spend: 5.1, metaRoas: 3.8, returnRate: 36.0, trueRoas: 1.7, aiFlag: 'Warm Filter Distortion (Looks brown in person)', action: 'Add Swatch Card', severity: 'warning', ticketId: 'Ticket #FD-4512', ticketText: '"Neha here: Ordered Dusty Rose after watching Ananya\'s reel. In real life it looks muddy brownish-taupe under standard indoor lights."' },
+        { id: 'camp-studio', name: 'Commuter 28L — Studio Feature & Compartment Breakdown', tag: 'Direct / Organic', code: 'DIRECT', spend: 3.4, metaRoas: 3.1, returnRate: 10.8, trueRoas: 2.8, aiFlag: 'High Retention Winner (Accurate Expectations)', action: 'Scale Budget +40%', severity: 'success', ticketId: 'Ticket #FD-4109', ticketText: '"Loved the video walkthrough of the dual sleeves. Laptop fits like a glove in the dedicated rear pocket. Zero surprises."' },
+        { id: 'camp-whatsapp', name: 'Kids School Bag — WhatsApp Repeat Broadcast', tag: 'Code: REPEAT20', code: 'REPEAT20', spend: 0.2, metaRoas: 8.2, returnRate: 4.1, trueRoas: 7.8, aiFlag: 'Repeat Parent Cohort (Zero Spec Confusion)', action: 'Maintain', severity: 'success', ticketId: 'Ticket #FD-3980', ticketText: '"Repeat purchase for my elder son after buying via WhatsApp. Size and compartments are exactly as described in the specs."' }
+      ],
+      shopifyTruthSpecs: {
+        'commuter-sage': { title: 'Commuter 28L — Sage Green', maxLaptop: '15.6 Inches', trueColor: 'Sage Green (#8A9A86)', volume: '28L', compartments: 'Dual Sleeve + Secret Rear Pocket' },
+        'commuter-rose': { title: 'Commuter 28L — Dusty Rose', maxLaptop: '15.6 Inches', trueColor: 'Dusty Rose (#DCAE9E)', volume: '28L', compartments: 'Dual Sleeve + Secret Rear Pocket' },
+        'commuter-black': { title: 'Commuter 28L — Jet Black', maxLaptop: '15.6 Inches', trueColor: 'Jet Black (#1A1A1A)', volume: '28L', compartments: 'Dual Sleeve + Secret Rear Pocket' },
+        'voyager-40l': { title: 'Voyager 40L — Slate Travel Pack', maxLaptop: '17.3 Inches', trueColor: 'Slate Gray (#4B5563)', volume: '40L', compartments: '3-Tier Tech Deck + Luggage Pass' }
+      },
+      rootCauseData: {
+        all: { labels: ['Laptop Fit / Wrong Sleeve', 'Color Filter Mismatch', 'Multi-Color Bracketing', 'Myntra 30L Outdated', 'Transit Defect'], values: [34, 27, 19, 12, 8], ticketId: 'Ticket #FD-4418', ticketText: '"My 16-inch Dell laptop doesn\'t fit without straining the zip. Your ad carousel explicitly claimed \'Fits up to 16-inch laptops\'!"' },
+        'commuter-black': { labels: ['Laptop Fit / Wrong Sleeve', 'Multi-Color Bracketing', 'Bag Bulk / Scale', 'Hardware Defect', 'Delay'], values: [46, 22, 16, 9, 7], ticketId: 'Ticket #FD-4289', ticketText: '"Rahul here: Bought this for my 16 inch MacBook Pro M3 Max and couldn\'t close the zip."' },
+        'commuter-colors': { labels: ['Color Filter Mismatch', 'Multi-Color Bracketing', 'Laptop Fit', 'Box Stain', 'Other'], values: [48, 25, 14, 8, 5], ticketId: 'Ticket #FD-4512', ticketText: '"Neha here: Ordered Dusty Rose after watching Ananya\'s reel. In real life it looks muddy brownish-taupe."' },
+        'voyager-40l': { labels: ['Too Big for Daily', 'Luggage Sleeve Fit', 'Zip Jam', 'Defect', 'Other'], values: [42, 24, 18, 10, 6], ticketId: 'Ticket #FD-4601', ticketText: '"Bag is fantastic quality but much bulkier than expected for daily Bengaluru Metro commute. Swapping back to 28L."' }
+      },
+      customerOrders: {
+        rahul: { id: '#BR-8841', name: 'Rahul S.', item: 'Breltz Commuter 28L (Jet Black)', variant: 'Jet Black • ₹3,200', city: 'Bengaluru', icon: 'briefcase', thumbBg: '#242625', thumbColor: '#34D399', price: 3200, likelyReason: 'laptop' },
+        neha: { id: '#BR-8892', name: 'Neha K.', item: 'Breltz Commuter 28L (Dusty Rose)', variant: 'Dusty Rose • ₹3,200 (ANANYA15)', city: 'Mumbai', icon: 'shopping-bag', thumbBg: '#242625', thumbColor: '#DCAE9E', price: 3200, likelyReason: 'color' },
+        vikram: { id: '#BR-8905', name: 'Vikram M.', item: 'Breltz Commuter 28L (Black + Sage)', variant: '2-Bag Bracketing • ₹6,400', city: 'Delhi', icon: 'briefcase', thumbBg: '#242625', thumbColor: '#6EE7B7', price: 6400, likelyReason: 'bracketing' }
+      }
+    };
+
+    let roasChartInstance = null, rootCausesChartInstance = null;
+
+    // Dynamic Sidebar Badges
+    function updateSidebarBadges(viewId) {
+      const badgeExec = document.getElementById('nav-badge-view-exec');
+      const badgeGuard = document.getElementById('nav-badge-view-guardrail');
+      const badgePortal = document.getElementById('nav-badge-view-portal');
+      const count = appState.counters.intercepted;
+
+      if (badgeExec) {
+        if (viewId === 'view-exec') {
+          badgeExec.className = 'text-[9px] font-mono px-1.5 py-0.2 rounded bg-white/10 text-emerald-300 font-semibold';
+          badgeExec.textContent = 'Active';
+        } else {
+          badgeExec.className = 'text-[9px] font-mono px-1.5 py-0.2 rounded bg-white/5 text-gray-400';
+          badgeExec.textContent = 'Executive';
+        }
+      }
+
+      if (badgeGuard) {
+        if (viewId === 'view-guardrail') {
+          badgeGuard.className = 'text-[9px] font-mono px-1.5 py-0.2 rounded bg-white/10 text-emerald-300 font-semibold';
+          badgeGuard.textContent = 'Active';
+        } else {
+          badgeGuard.className = 'text-[9px] font-mono px-1.5 py-0.2 rounded bg-white/5 text-gray-400';
+          badgeGuard.textContent = 'FDE AI';
+        }
+      }
+
+      if (badgePortal) {
+        if (viewId === 'view-portal') {
+          badgePortal.className = 'text-[9px] font-mono px-1.5 py-0.2 rounded bg-white/10 text-emerald-300 font-semibold';
+          badgePortal.textContent = 'Active';
+        } else {
+          badgePortal.className = 'text-[9px] font-mono px-1.5 py-0.2 rounded bg-emerald-950 text-emerald-400 border border-emerald-800/80';
+          badgePortal.innerHTML = `<span id="sidebarInterceptedCount">${count}</span> Intercepted`;
+        }
+      }
+    }
+
+    // View Switching
+    function switchView(viewId) {
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.add('hidden'));
+      document.querySelectorAll('.sidebar-nav-item').forEach(b => {
+        b.classList.remove('sidebar-active');
+        b.classList.add('text-gray-300');
+      });
+
+      document.getElementById(viewId)?.classList.remove('hidden');
+      const activeNav = document.getElementById('nav-' + viewId);
+      if (activeNav) {
+        activeNav.classList.add('sidebar-active');
+        activeNav.classList.remove('text-gray-300');
+      }
+
+      appState.activeView = viewId;
+      updateSidebarBadges(viewId);
+
+      const breadcrumb = document.getElementById('topBreadcrumb');
+      if (breadcrumb) {
+        if (viewId === 'view-exec') breadcrumb.textContent = 'Overview & Command';
+        else if (viewId === 'view-guardrail') breadcrumb.textContent = 'Creative Guardrail';
+        else if (viewId === 'view-portal') breadcrumb.textContent = 'Return Interception';
+      }
+
+      // Close mobile sidebar if open
+      const sb = document.getElementById('sidebarElem');
+      const bd = document.getElementById('mobileSidebarBackdrop');
+      if (sb && !sb.classList.contains('-translate-x-full') && window.innerWidth < 768) {
+        toggleMobileSidebar();
+      }
+
+      if (window.lucide) lucide.createIcons();
+      if (viewId === 'view-exec') setTimeout(() => { roasChartInstance?.resize(); rootCausesChartInstance?.resize(); }, 50);
+    }
+
+    function toggleMobileSidebar() {
+      const sb = document.getElementById('sidebarElem');
+      const bd = document.getElementById('mobileSidebarBackdrop');
+      if (sb) sb.classList.toggle('-translate-x-full');
+      if (bd) bd.classList.toggle('hidden');
+    }
+
+    function jumpToSection(sectionId) {
+      if (appState.activeView !== 'view-exec') switchView('view-exec');
+      setTimeout(() => {
+        const el = document.getElementById(sectionId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.classList.add('ring-2', 'ring-emerald-500');
+          setTimeout(() => el.classList.remove('ring-2', 'ring-emerald-500'), 1500);
+        }
+      }, 100);
+    }
+
+    // 3-Step Guided Demo Bar
+    function runDemoStep(stepNum) {
+      document.querySelectorAll('.demo-step-btn').forEach(btn => {
+        btn.classList.remove('bg-charcoal', 'text-white', 'shadow-2xs');
+        btn.classList.add('text-charcoal');
+      });
+      const activeBtn = document.getElementById(`demoStep${stepNum}Btn`);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-charcoal', 'text-white', 'shadow-2xs');
+      }
+
+      if (stepNum === 1) {
+        switchView('view-exec');
+        const container = document.getElementById('capiToggleContainer');
+        if (container) {
+          container.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          container.classList.add('ring-4', 'ring-emerald-400', 'rounded-xl');
+          setTimeout(() => container.classList.remove('ring-4', 'ring-emerald-400'), 2500);
+          showToast('Step 1: Toggle Meta CAPI Return Sync to see margin jump from 9.0% to 15.8%!');
+        }
+      } else if (stepNum === 2) {
+        switchView('view-guardrail');
+        applyGuardrailPreset('agency16');
+        setTimeout(() => {
+          const auditBox = document.getElementById('visionAuditBox');
+          if (auditBox) {
+            auditBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            auditBox.classList.add('ring-2', 'ring-rose-400');
+            setTimeout(() => auditBox.classList.remove('ring-2', 'ring-rose-400'), 2500);
+          }
+          showToast('Step 2: Multimodal Vision & OCR Frame Audit detected the 16" claim violation!');
+        }, 350);
+      } else if (stepNum === 3) {
+        switchView('view-portal');
+        selectCustomerOrder('rahul');
+        setTimeout(() => {
+          const portalBox = document.getElementById('step-reason-select');
+          if (portalBox) {
+            portalBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+          showToast('Step 3: Test Rahul\'s order — select "My laptop doesn\'t fit" to guide him to the concealed rear sleeve!');
+        }, 150);
+      }
+    }
+
+    function renderCampaignTable() {
+      const tbody = document.getElementById('campaignTableBody');
+      if (!tbody) return;
+      const sortMode = document.getElementById('campaignSort')?.value || 'gap';
+      let list = [...appState.campaigns];
+      if (sortMode === 'gap') list.sort((a, b) => (b.metaRoas - b.trueRoas) - (a.metaRoas - a.trueRoas));
+      else if (sortMode === 'spend') list.sort((a, b) => b.spend - a.spend);
+      else if (sortMode === 'return') list.sort((a, b) => b.returnRate - a.returnRate);
+
+      tbody.innerHTML = list.map(c => `
+        <tr onclick="selectCampaignRow('${c.id}')" class="cursor-pointer transition border-b border-borderGray/50 ${appState.selectedCampaign === c.id ? 'bg-[#F3F4F6] border-l-2 border-charcoal font-medium' : 'hover:bg-softAlabaster/80'}">
+          <td class="py-1.5 px-2.5">
+            <div class="font-bold text-charcoal text-xs flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full ${c.severity === 'critical' ? 'bg-amber-500' : c.severity === 'warning' ? 'bg-gray-400' : 'bg-emerald-500'}"></span>
+              <span>${c.name}</span>
+            </div>
+            <div class="text-[10px] text-mutedGray flex items-center gap-2 mt-0.5">
+              <span class="font-mono bg-softAlabaster px-1 rounded border border-borderGray">${c.tag || ('Code: ' + c.code)}</span>
+              <span>Gap: <strong class="text-rose-700 font-mono font-bold">${(c.metaRoas - c.trueRoas).toFixed(1)}x</strong></span>
+              ${appState.capiSyncActive && c.returnRate > 30 ? '<span class="text-[9px] text-emerald-800 font-mono font-semibold bg-emerald-50 px-1 rounded border border-emerald-200">CAPI Synced (-34%)</span>' : ''}
+            </div>
+          </td>
+          <td class="py-1.5 px-2 font-mono font-semibold text-charcoal text-xs tabular-nums">₹${c.spend}L</td>
+          <td class="py-1.5 px-2 font-mono text-mutedGray text-xs tabular-nums">${c.metaRoas}x</td>
+          <td class="py-1.5 px-2">
+            <span class="font-mono text-xs px-1.5 py-0.5 rounded font-bold tabular-nums ${c.returnRate > 30 ? 'bg-rose-50 text-rose-700 border border-rose-200' : 'bg-emerald-50 text-emerald-800 border border-emerald-200'}">
+              ${c.returnRate}%
+            </span>
+          </td>
+          <td class="py-1.5 px-2">
+            <span class="font-mono text-xs font-bold px-2 py-0.5 rounded tabular-nums ${c.trueRoas < 2.0 ? 'bg-rose-100 text-rose-900 border border-rose-300' : 'bg-emerald-100 text-emerald-900 border border-emerald-300'}">
+              ${c.trueRoas}x
+            </span>
+          </td>
+          <td class="py-1.5 px-2.5 text-right">
+            <button onclick="event.stopPropagation(); handleCampaignAction('${c.id}', '${c.action}')" class="w-36 whitespace-nowrap text-xs py-1.5 px-2.5 text-center rounded-lg font-medium transition inline-block ${c.severity === 'critical' ? 'bg-charcoal text-white hover:bg-charcoalHover shadow-2xs' : 'bg-white hover:bg-softAlabaster text-charcoal border border-borderGray'}">
+              ${c.action}
+            </button>
+          </td>
+        </tr>
+      `).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function selectCampaignRow(id) {
+      appState.selectedCampaign = id;
+      const c = appState.campaigns.find(item => item.id === id);
+      if (!c) return;
+
+      renderCampaignTable();
+
+      const snippetId = document.getElementById('ticketSnippetId');
+      const snippetText = document.getElementById('ticketSnippetText');
+      if (snippetId) snippetId.textContent = c.ticketId;
+      if (snippetText) {
+        snippetText.textContent = c.ticketText;
+        snippetText.classList.add('ring-1', 'ring-charcoal');
+        setTimeout(() => snippetText.classList.remove('ring-1', 'ring-charcoal'), 600);
+      }
+
+      showToast(`Synced Customer Verbatim to "${c.name.split('—')[1] ? c.name.split('—')[1].trim() : c.name}" (${c.ticketId})`);
+    }
+
+    function handleCampaignAction(id, action) {
+      showToast(`Action dispatched: "${action}" sent to Sneha's Meta Ad Manager workflow.`);
+    }
+
+    // Toggle Meta CAPI Return Sync
+    function toggleCapiSync() {
+      appState.capiSyncActive = !appState.capiSyncActive;
+      const thumb = document.getElementById('capiToggleThumb');
+      const toggle = document.getElementById('capiSyncToggle');
+      const subtext = document.getElementById('capiToggleSubtext');
+      const activeBadge = document.getElementById('capiSyncActiveBadge');
+
+      const kr = document.getElementById('kpiReturnRate');
+      const krb = document.getElementById('kpiReturnBadge');
+      const km = document.getElementById('kpiMargin');
+      const kmb = document.getElementById('kpiMarginBadge');
+      const mpb = document.getElementById('marginProgressBar');
+      const rpb = document.getElementById('returnRateProgressBar');
+      const krd = document.getElementById('kpiReturnDelta');
+
+      if (appState.capiSyncActive) {
+        thumb.classList.remove('translate-x-0');
+        thumb.classList.add('translate-x-5');
+        toggle.classList.remove('bg-borderSubtle');
+        toggle.classList.add('bg-emerald-600');
+        subtext.textContent = 'Grade-A returns fed to Meta algorithm';
+        activeBadge?.classList.remove('hidden');
+
+        if (kr) kr.textContent = '19.4%';
+        if (krb) krb.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>-10.6 pts Saved</span>';
+
+        if (km) km.textContent = '15.8%';
+        if (kmb) kmb.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>+6.8 pts Boost</span>';
+        if (mpb) mpb.style.width = '75%';
+        if (rpb) rpb.style.width = '48%';
+        if (krd) krd.textContent = '7.4 pts above target';
+
+        showToast('Meta CAPI Return Sync Active: ₹6.4 Lakhs/mo ad waste eliminated! Margin jumps to 15.8%.');
+      } else {
+        thumb.classList.remove('translate-x-5');
+        thumb.classList.add('translate-x-0');
+        toggle.classList.remove('bg-emerald-600');
+        toggle.classList.add('bg-borderSubtle');
+        subtext.textContent = 'Offline adjustments: OFF (Baseline)';
+        activeBadge?.classList.add('hidden');
+
+        if (kr) kr.textContent = '30.0%';
+        if (krb) krb.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span><span>Baseline</span>';
+
+        if (km) km.textContent = '9.0%';
+        if (kmb) kmb.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span><span>Down from 22%</span>';
+        if (mpb) mpb.style.width = '50%';
+        if (rpb) rpb.style.width = '75%';
+        if (krd) krd.textContent = '18.0 pts above target';
+
+        showToast('CAPI Sync paused: Reverted to Breltz baseline return rate (30.0%) and margin (9.0%).', 'warning');
+      }
+
+      renderCampaignTable();
+    }
+
+    // Chart.js Setup
+    function initCharts() {
+      const roasCtx = document.getElementById('roasChart')?.getContext('2d');
+      if (roasCtx) {
+        // Custom afterDatasetsDraw plugin for direct compact data labels
+        const barDataLabelsPlugin = {
+          id: 'barDataLabels',
+          afterDatasetsDraw(chart) {
+            const { ctx } = chart;
+            ctx.save();
+            chart.data.datasets.forEach((dataset, datasetIndex) => {
+              const meta = chart.getDatasetMeta(datasetIndex);
+              if (meta.hidden) return;
+              meta.data.forEach((bar, index) => {
+                const val = dataset.data[index];
+                if (val === null || val === undefined) return;
+                const text = Number(val).toFixed(1) + 'x';
+                ctx.font = 'bold 11px Inter, system-ui, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'bottom';
+                ctx.fillStyle = datasetIndex === 0 ? '#6B7280' : '#1E2022';
+                ctx.fillText(text, bar.x, bar.y - 3);
+              });
+            });
+            ctx.restore();
+          }
+        };
+
+        roasChartInstance = new Chart(roasCtx, {
+          type: 'bar',
+          plugins: [barDataLabelsPlugin],
+          data: {
+            labels: ['Riya UGC (13")', 'Agency Carousel (16")', 'Ananya Sunset', 'Studio Breakdown', 'WhatsApp Repeat'],
+            datasets: [
+              {
+                label: 'Meta Reported ROAS',
+                data: [4.9, 4.5, 3.8, 3.1, 8.2],
+                backgroundColor: '#D1D5DB',
+                borderRadius: 4,
+                barPercentage: 0.6
+              },
+              {
+                label: 'True Net-ROAS (Post-Return)',
+                data: [1.8, 1.5, 1.7, 2.8, 7.8],
+                backgroundColor: '#242625',
+                borderRadius: 4,
+                barPercentage: 0.6
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            layout: {
+              padding: { top: 18 }
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  afterBody: (ctx) => {
+                    const idx = ctx[0].dataIndex;
+                    const returns = [34.2, 38.5, 36.0, 10.8, 4.1];
+                    return `Return Rate: ${returns[idx]}%\nAd Spend: ₹${appState.campaigns[idx].spend}L`;
+                  }
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                grace: '10%',
+                grid: { color: '#F3F4F6' },
+                ticks: { callback: v => v + 'x' }
+              },
+              x: { grid: { display: false } }
+            }
+          }
+        });
+      }
+    }
+
+    function updateRootCauseChart() {
+      const filter = document.getElementById('skuRootCauseFilter')?.value || 'all';
+      const data = appState.rootCauseData[filter] || appState.rootCauseData.all;
+      const snippetId = document.getElementById('ticketSnippetId');
+      const snippetText = document.getElementById('ticketSnippetText');
+      if (snippetId) snippetId.textContent = data.ticketId;
+      if (snippetText) snippetText.textContent = data.ticketText;
+      showToast(`Filter applied: ${filter}. AI ticket clusters updated.`);
+    }
+
+    function raiseMyntraSyncTicket() {
+      const btn = document.getElementById('myntraSyncBtn');
+      if (btn) {
+        btn.innerHTML = '<i data-lucide="check" class="w-3 h-3 text-emerald-400"></i><span>Ticket #MYN-804 Raised</span>';
+        btn.classList.remove('bg-charcoal');
+        btn.classList.add('bg-emerald-900', 'text-emerald-200');
+        showToast('Ticket #MYN-804 sent to Myntra Account Manager: Catalog swap to Commuter 28L initiated.');
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    // View 2: Guardrail Functions
+    function updateSkuTruthCard() {
+      const skuKey = document.getElementById('guardrailSkuSelect')?.value || 'commuter-black';
+      const spec = appState.shopifyTruthSpecs[skuKey];
+      if (!spec) return;
+      document.getElementById('truthMaxLaptop').textContent = spec.maxLaptop;
+      document.getElementById('truthColor').textContent = spec.trueColor;
+      document.getElementById('truthVolume').textContent = spec.volume;
+      document.getElementById('truthCompartments').textContent = spec.compartments;
+    }
+
+    function updateCharCount() {
+      const txt = document.getElementById('guardrailCopyInput')?.value || '';
+      const count = document.getElementById('charCount');
+      if (count) count.textContent = `${txt.length} chars`;
+    }
+
+    function applyGuardrailPreset(p) {
+      const copyEl = document.getElementById('guardrailCopyInput');
+      const filterEl = document.getElementById('guardrailFilterSelect');
+      const skuEl = document.getElementById('guardrailSkuSelect');
+
+      if (p === 'agency16') {
+        skuEl.value = 'commuter-black';
+        copyEl.value = 'Fits up to 16-inch MacBook Pro easily!';
+        filterEl.value = 'studio';
+      } else if (p === 'ananyaSunset') {
+        skuEl.value = 'commuter-rose';
+        copyEl.value = 'My favourite aesthetic travel bag for weekend trips ✨';
+        filterEl.value = 'sunset';
+      } else if (p === 'riyaPetite') {
+        skuEl.value = 'commuter-black';
+        copyEl.value = 'What fits in my daily college bag! Everything I own.';
+        filterEl.value = 'wideangle';
+      } else if (p === 'compliant') {
+        skuEl.value = 'commuter-sage';
+        copyEl.value = 'Engineered for 15.6-inch tech. Concealed back compartment for effortless commute.';
+        filterEl.value = 'studio';
+      }
+      updateSkuTruthCard();
+      updateCharCount();
+      runGuardrailAudit();
+    }
+
+    function runGuardrailAudit() {
+      const copy = document.getElementById('guardrailCopyInput')?.value || '';
+      const filter = document.getElementById('guardrailFilterSelect')?.value || 'studio';
+      const sku = document.getElementById('guardrailSkuSelect')?.value || 'commuter-black';
+      evaluateGuardrailRules(copy, filter, sku);
+      showToast('Hawky Guardrail: Multi-modal scan completed.');
+    }
+
+    function evaluateGuardrailRules(copy, filter, sku) {
+      const badge = document.getElementById('guardrailRiskBadge');
+      const rateText = document.getElementById('predictedReturnRateText');
+      const gaugeBar = document.getElementById('riskGaugeBar');
+      const excessText = document.getElementById('riskExcessText');
+      const violationsList = document.getElementById('guardrailViolationsList');
+      const suggestedCopy = document.getElementById('guardrailSuggestedCopy');
+      const pdpRec = document.getElementById('guardrailPdpRecommendation');
+      const visionContent = document.getElementById('visionAuditContent');
+
+      let violations = [];
+      let rate = 11.2;
+      let status = 'low';
+      let visionData = {
+        frame: 'Frame 0:01–0:15 Studio Scan',
+        ocr: 'Spec Compliant (Zero text drift)',
+        delta: 'True Spec Match (15.6")',
+        detail: 'Lighting calibrated to 5500K natural sunlight. Dimensions accurately frame 15.6" notebook.'
+      };
+
+      const copyLower = copy.toLowerCase();
+      if (copyLower.includes('16-inch') || copyLower.includes('16"') || copyLower.includes('16 inch') || copyLower.includes('16in')) {
+        violations.push({
+          title: 'Spec Mismatch (Laptop Fit Claim)',
+          desc: 'Ad claims "16-inch" fit. Commuter 28L physical sleeve is engineered for 15.6". Strains zipper teeth, causing 34% of customer complaints.',
+          type: 'danger'
+        });
+        rate += 25.3;
+        status = 'critical';
+        visionData = {
+          frame: 'Frame 0:03 OCR Scan',
+          ocr: 'Detected Overlay: "16-inch MacBook Pro"',
+          delta: 'Spec Delta: +0.4" Over 15.6" Max Tolerance',
+          detail: '16" MacBook Pro strains zip coil. Expected return rate from this cohort is 38.5%.'
+        };
+      }
+
+      if (filter === 'sunset') {
+        violations.push({
+          title: 'Color Filter Distortion (Warm Sunset LUT)',
+          desc: 'Golden-hour amber grade shifts Dusty Rose (#DCAE9E) toward muddy brown/taupe. Causes 27% return rate among female creator followers.',
+          type: 'warning'
+        });
+        rate += 14.8;
+        if (status !== 'critical') status = 'warning';
+        visionData = {
+          frame: 'Frame 0:06 Colorimetry Scan',
+          ocr: 'Warm Golden-Hour LUT (+32% Amber Shift)',
+          delta: 'Color Drift: Dusty Rose (#DCAE9E) → Warm Brown',
+          detail: 'Color spectrum analyzer detected 32% amber shift. Fabric will look noticeably lighter in outdoor sunlight.'
+        };
+      } else if (filter === 'wideangle') {
+        violations.push({
+          title: 'Scale Illusion (Petite Creator Framing)',
+          desc: '0.5x wide-angle mobile lens combined with petite creator framing makes the 28L bag appear 40L volume. Causes "too small in person" returns.',
+          type: 'warning'
+        });
+        rate += 12.0;
+        if (status !== 'critical') status = 'warning';
+        visionData = {
+          frame: 'Frame 0:02 Aspect & Scale Scan',
+          ocr: 'Wide-angle 0.5x lens + 13" MacBook Air detected',
+          delta: 'Perceived Volume: +28% larger than actual 28L profile',
+          detail: 'Creator torso height relative to backpack creates scale illusion. Amazon-style comparison overlay required.'
+        };
+      }
+
+      if (visionContent) {
+        visionContent.innerHTML = `
+          <div class="flex items-center justify-between text-mutedGray">
+            <span class="font-bold text-charcoal">${visionData.frame}</span>
+            <span class="${status === 'critical' ? 'text-rose-700' : status === 'warning' ? 'text-amber-700' : 'text-emerald-700'} font-bold">${visionData.delta}</span>
+          </div>
+          <div class="text-charcoal font-semibold text-xs">${visionData.ocr}</div>
+          <div class="text-[10px] text-mutedGray leading-relaxed">${visionData.detail}</div>
+        `;
+      }
+
+      rate = Math.min(rate, 42.0);
+      rateText.textContent = `${rate.toFixed(1)}%`;
+      gaugeBar.style.width = `${Math.min((rate / 45) * 100, 100)}%`;
+
+      if (status === 'critical') {
+        badge.textContent = 'High Return Risk';
+        badge.className = 'text-xs font-bold uppercase px-2.5 py-1 rounded-full bg-rose-50 text-rose-800 border border-rose-200';
+        gaugeBar.className = 'bg-rose-600 h-full transition-all duration-500';
+        excessText.textContent = `+${(rate - 12).toFixed(1)}% Above Target`;
+        suggestedCopy.textContent = '"Engineered for up to 15.6-inch laptops. Concealed back compartment for effortless commute."';
+        pdpRec.textContent = 'Action: Pause Agency Carousel immediately. Swap copy to 15.6" max fit.';
+      } else if (status === 'warning') {
+        badge.textContent = 'Moderate Return Risk';
+        badge.className = 'text-xs font-bold uppercase px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200';
+        gaugeBar.className = 'bg-amber-500 h-full transition-all duration-500';
+        excessText.textContent = `+${(rate - 12).toFixed(1)}% Above Target`;
+        suggestedCopy.textContent = '"Daily Commuter 28L in authentic Dusty Rose. 5500K studio-matched color."';
+        pdpRec.textContent = 'Action: Add studio swatch card overlay in reel first 3 seconds.';
+      } else {
+        badge.textContent = 'Low Return Risk (Approved)';
+        badge.className = 'text-xs font-bold uppercase px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200';
+        gaugeBar.className = 'bg-emerald-600 h-full transition-all duration-500';
+        excessText.textContent = 'Compliant (<12% Target)';
+        suggestedCopy.textContent = copy;
+        pdpRec.textContent = 'No listing discrepancies detected. Approved for Meta Ads scaling.';
+      }
+
+      if (violations.length === 0) {
+        violationsList.innerHTML = `
+          <div class="p-3 rounded-lg border border-emerald-200 bg-emerald-50 text-xs text-emerald-900 flex items-center gap-2">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-700"></i>
+            <span>All claims match Shopify Product Truth specs perfectly.</span>
+          </div>
+        `;
+      } else {
+        violationsList.innerHTML = violations.map(v => `
+          <div class="p-2.5 rounded-lg border ${v.type === 'danger' ? 'border-rose-200 bg-rose-50 text-rose-900' : 'border-amber-200 bg-amber-50 text-amber-900'} text-xs flex items-start gap-2">
+            <i data-lucide="${v.type === 'danger' ? 'alert-circle' : 'alert-triangle'}" class="w-4 h-4 flex-shrink-0 mt-0.5 ${v.type === 'danger' ? 'text-rose-700' : 'text-amber-600'}"></i>
+            <div><strong>${v.title}:</strong> ${v.desc}</div>
+          </div>
+        `).join('');
+      }
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function applySuggestedCopy() {
+      const sug = document.getElementById('guardrailSuggestedCopy')?.textContent || '';
+      const clean = sug.replace(/^"|"$/g, '').trim();
+      const input = document.getElementById('guardrailCopyInput');
+      if (input) {
+        input.value = clean;
+        updateCharCount();
+        runGuardrailAudit();
+        showToast('Suggested compliant copy applied to review form.');
+      }
+    }
+
+    // View 3: Customer Portal Logic
+    function renderOrderSelectors() {
+      const container = document.getElementById('orderSelectorButtons');
+      if (!container) return;
+      container.innerHTML = Object.entries(appState.customerOrders).map(([k, o]) => `
+        <button onclick="selectCustomerOrder('${k}')" class="text-xs px-2.5 py-1 rounded-lg border transition font-medium whitespace-nowrap flex-shrink-0 ${appState.selectedCustomer === k ? 'bg-charcoal text-white border-charcoal shadow-2xs' : 'bg-white text-charcoal border-borderGray hover:bg-softAlabaster'}">
+          <span class="whitespace-nowrap">${o.name} (${o.id})</span>
+        </button>
+      `).join('');
+    }
+
+    function selectCustomerOrder(k) {
+      appState.selectedCustomer = k;
+      renderOrderSelectors();
+      const o = appState.customerOrders[k];
+      if (!o) return;
+
+      document.getElementById('portalCustomerName').textContent = `${o.name} (${o.city})`;
+      document.getElementById('portalOrderId').textContent = o.id;
+      document.getElementById('portalItemName').textContent = o.variant;
+
+      const thumb = document.getElementById('orderThumbContainer');
+      if (thumb) {
+        thumb.style.background = o.thumbBg;
+        thumb.innerHTML = `<i data-lucide="${o.icon}" class="w-5 h-5" style="color: ${o.thumbColor}"></i>`;
+      }
+
+      resetPortalFlow();
+      renderDiagnosticReasons();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderDiagnosticReasons() {
+      const container = document.getElementById('diagnosticReasonOptions');
+      if (!container) return;
+
+      const o = appState.customerOrders[appState.selectedCustomer] || appState.customerOrders.rahul;
+      const likelyKey = o.likelyReason || (appState.selectedCustomer === 'rahul' ? 'laptop' : appState.selectedCustomer === 'neha' ? 'color' : 'bracketing');
+
+      const reasons = [
+        { key: 'laptop', label: 'My laptop does not seem to fit inside', sub: 'Main zipper feels tight or difficult to close', badge: '1-Click Compartment Guide', icon: 'laptop' },
+        { key: 'color', label: 'The color looks noticeably different from Instagram', sub: 'Color shade in real life looks different from reels', badge: 'Studio Color Match', icon: 'palette' },
+        { key: 'bracketing', label: 'I ordered two colors to choose my favorite one', sub: 'Deciding between colors in mint unused condition', badge: 'Keep-Both Offer', icon: 'gift' },
+        { key: 'scale', label: 'The bag feels smaller or larger than expected', sub: 'Capacity differs from creator video preview', badge: 'Free Size Upgrade', icon: 'maximize-2' }
+      ];
+
+      container.innerHTML = reasons.map(r => {
+        const isLikely = r.key === likelyKey;
+        return `
+          <button onclick="handleSelectReason('${r.key}')" id="reason-btn-${r.key}" class="diagnostic-btn w-full text-left p-3 rounded-xl border transition flex items-center justify-between group shadow-2xs ${isLikely ? 'border-charcoal/50 bg-[#F6F8F6] ring-1 ring-charcoal/20' : 'border-borderGray bg-white hover:border-charcoal hover:bg-softAlabaster'}">
+            <div class="flex items-start gap-2.5">
+              <div class="w-7 h-7 rounded-lg bg-softAlabaster text-charcoal flex items-center justify-center flex-shrink-0 mt-0.5 border border-borderGray group-hover:bg-charcoal group-hover:text-emerald-400 transition">
+                <i data-lucide="${r.icon}" class="w-3.5 h-3.5"></i>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-charcoal group-hover:text-emerald-900 transition flex items-center gap-2">
+                  <span>${r.label}</span>
+                  ${isLikely ? '<span class="text-[9px] font-mono font-bold bg-[#1E2022] text-white px-1.5 py-0.2 rounded shadow-2xs flex items-center gap-1 flex-shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Likely Match</span>' : ''}
+                </div>
+                <div class="text-[11px] text-mutedGray">${r.sub}</div>
+              </div>
+            </div>
+            <span class="text-[10px] font-mono bg-mintBg text-emerald-900 border border-mintBorder px-2.5 py-0.5 rounded-full font-medium flex-shrink-0 ml-2 group-hover:bg-charcoal group-hover:text-white transition">
+              ${r.badge}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function resetPortalFlow() {
+      const card = document.getElementById('interceptionResultCard');
+      if (card) { card.classList.add('hidden'); card.innerHTML = ''; }
+      document.querySelectorAll('.diagnostic-btn').forEach(b => {
+        b.classList.remove('ring-2', 'ring-charcoal', 'bg-softAlabaster', 'border-charcoal');
+      });
+      const step2Label = document.getElementById('step2Label');
+      const step2Circle = document.getElementById('step2Circle');
+      if (step2Label) step2Label.className = 'flex items-center gap-1.5 text-mutedGray font-medium';
+      if (step2Circle) step2Circle.className = 'w-5 h-5 rounded-full bg-borderSubtle text-charcoal flex items-center justify-center text-[10px] font-bold';
+    }
+
+    function handleSelectReason(k) {
+      document.querySelectorAll('.diagnostic-btn').forEach(b => {
+        b.classList.remove('ring-2', 'ring-charcoal', 'bg-softAlabaster', 'border-charcoal');
+      });
+      const activeBtn = document.getElementById(`reason-btn-${k}`);
+      if (activeBtn) activeBtn.classList.add('ring-2', 'ring-charcoal', 'bg-softAlabaster', 'border-charcoal');
+
+      const step2Label = document.getElementById('step2Label');
+      const step2Circle = document.getElementById('step2Circle');
+      if (step2Label) step2Label.className = 'flex items-center gap-1.5 text-charcoal font-bold';
+      if (step2Circle) step2Circle.className = 'w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] font-bold shadow-2xs';
+
+      const card = document.getElementById('interceptionResultCard');
+      if (!card) return;
+      card.classList.remove('hidden');
+
+      const o = appState.customerOrders[appState.selectedCustomer] || appState.customerOrders.rahul;
+
+      if (k === 'laptop') {
+        card.innerHTML = `
+          <div class="p-4 bg-mintBg border border-mintBorder rounded-xl space-y-3.5">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2 text-emerald-950 font-bold text-xs">
+                <i data-lucide="video" class="w-4 h-4 text-emerald-700"></i>
+                <span>Did you discover the concealed rear tech sleeve?</span>
+              </div>
+              <span class="text-[9px] font-mono bg-white text-emerald-900 border border-mintBorder px-2 py-0.5 rounded font-semibold">Pooja's CX Insight</span>
+            </div>
+
+            <p class="text-xs text-charcoal leading-relaxed">
+              <strong>92% of Commuter return requests</strong> occur because customers insert their laptop into the front document pocket (which stops at 14"). The dedicated false-bottom sleeve is located behind the rear back cushioning with 15mm suspended padding.
+            </p>
+
+            <div class="p-3 bg-white rounded-lg border border-mintBorder flex items-center gap-3">
+              <div class="w-12 h-12 rounded-lg bg-charcoal text-white flex items-center justify-center font-bold text-xs flex-shrink-0 font-mono shadow-xs">
+                <i data-lucide="play" class="w-5 h-5 text-emerald-400 fill-emerald-400"></i>
+              </div>
+              <div class="text-xs">
+                <div class="font-bold text-charcoal">15-Second Interactive Walkthrough Video</div>
+                <div class="text-mutedGray text-[11px]">How to slide up to 15.6" laptop (MacBook Air/Pro, Dell XPS) into the rear suspended sleeve.</div>
+              </div>
+            </div>
+
+            <div class="p-2 bg-emerald-50/60 rounded-lg border border-emerald-200 text-[11px] text-emerald-950 flex items-center justify-between">
+              <span>Have a larger 16" device? Upgrade seamlessly to Voyager 40L with zero restocking charge.</span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2 pt-1">
+              <button onclick="handleInterceptionResolution('laptop-solved')" class="flex-1 bg-charcoal hover:bg-charcoalHover text-white py-2 px-3.5 rounded-lg font-semibold text-xs transition flex items-center justify-center gap-1.5 shadow-2xs">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i>
+                <span>It Fits! Keep My Bag</span>
+              </button>
+              <button onclick="handleInterceptionResolution('laptop-upgrade-40l')" class="bg-white hover:bg-softAlabaster text-charcoal border border-borderGray py-2 px-3.5 rounded-lg font-medium text-xs transition flex items-center justify-center gap-1.5 shadow-2xs">
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-charcoal"></i>
+                <span>1-Click Free Upgrade to Voyager 40L</span>
+              </button>
+            </div>
+
+            <div class="pt-2 text-center border-t border-mintBorder/70">
+              <button onclick="handleStandardReturnFallback('laptop')" class="text-[11px] text-mutedGray hover:text-charcoal underline transition">
+                No thanks, continue with return
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (k === 'color') {
+        card.innerHTML = `
+          <div class="p-4 bg-softAlabaster border border-borderGray rounded-xl space-y-3.5">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2 text-charcoal font-bold text-xs">
+                <i data-lucide="palette" class="w-4 h-4 text-emerald-700"></i>
+                <span>5500K Studio Light vs. Instagram Sunset LUT Filter</span>
+              </div>
+              <span class="text-[9px] font-mono bg-white text-charcoal border border-borderGray px-2 py-0.5 rounded font-semibold">True Swatch Match</span>
+            </div>
+
+            <p class="text-xs text-mutedGray leading-relaxed">
+              Creator reels (like Ananya's sunset shoot) use warm amber color grading (+32% warm shift), making Dusty Rose look brownish-taupe on AMOLED smartphone screens. In natural outdoor light, your bag is true pastel Dusty Rose.
+            </p>
+
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div class="p-2.5 bg-white rounded-lg border border-borderGray text-center space-y-1">
+                <div class="text-[10px] font-bold text-mutedGray uppercase tracking-wider">Instagram Sunset LUT</div>
+                <div class="h-12 rounded-md bg-[#A88B7D] mx-auto flex items-center justify-center font-mono text-[10px] font-bold text-white shadow-2xs">
+                  Amber Shifted (+32%)
+                </div>
+                <div class="text-[10px] text-mutedGray">Phone Reel Filter (Brownish Tone)</div>
+              </div>
+
+              <div class="p-2.5 bg-white rounded-lg border border-emerald-300 text-center space-y-1 ring-1 ring-emerald-200">
+                <div class="text-[10px] font-bold text-emerald-900 uppercase tracking-wider">5500K True Daylight</div>
+                <div class="h-12 rounded-md bg-[#DCAE9E] mx-auto flex items-center justify-center font-mono text-[10px] font-bold text-charcoal shadow-2xs border border-borderGray">
+                  Physical Bag Swatch
+                </div>
+                <div class="text-[10px] text-emerald-800 font-semibold">Authentic Breltz Dusty Rose</div>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2 pt-1">
+              <button onclick="handleInterceptionResolution('color-solved')" class="flex-1 bg-charcoal hover:bg-charcoalHover text-white py-2 px-3.5 rounded-lg font-semibold text-xs transition flex items-center justify-center gap-1.5 shadow-2xs">
+                <i data-lucide="gift" class="w-3.5 h-3.5 text-emerald-400"></i>
+                <span>Keep Dusty Rose with ₹300 Store Credit</span>
+              </button>
+              <button onclick="handleInterceptionResolution('color-swap-black')" class="bg-white hover:bg-softAlabaster text-charcoal border border-borderGray py-2 px-3.5 rounded-lg font-medium text-xs transition flex items-center justify-center gap-1.5 shadow-2xs">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                <span>1-Click Instant Swap to Jet Black</span>
+              </button>
+            </div>
+
+            <div class="pt-2 text-center border-t border-borderGray/60">
+              <button onclick="handleStandardReturnFallback('color')" class="text-[11px] text-mutedGray hover:text-charcoal underline transition">
+                No thanks, continue with return
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (k === 'bracketing') {
+        card.innerHTML = `
+          <div class="p-4 bg-softAlabaster border border-borderGray rounded-xl space-y-3.5">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2 text-charcoal font-bold text-xs">
+                <i data-lucide="gift" class="w-4 h-4 text-emerald-700"></i>
+                <span>Keep Both Bags & Unlock Instant ₹450 Cashback!</span>
+              </div>
+              <span class="text-[9px] font-mono bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded font-semibold">${o.name} 2-Bag Cohort</span>
+            </div>
+
+            <p class="text-xs text-mutedGray leading-relaxed">
+              Ordered Jet Black and Sage Green to pick one in person? Gifting one to a family member, colleague, or keeping an extra backup? Keep both bags right now and Breltz will instantly refund ₹450 back to your original payment method — no courier pickup needed!
+            </p>
+
+            <div class="p-3 bg-white rounded-lg border border-borderGray grid grid-cols-2 gap-2 text-xs">
+              <div class="border-r border-borderGray pr-2">
+                <span class="text-[10px] text-mutedGray uppercase font-bold">Customer Value:</span>
+                <div class="font-bold text-charcoal text-xs mt-0.5">2nd Bag for ₹2,750</div>
+                <div class="text-[10px] text-emerald-700 font-semibold mt-0.5">₹450 instant refund credited</div>
+              </div>
+              <div class="pl-2">
+                <span class="text-[10px] text-mutedGray uppercase font-bold">Breltz Logistics Value:</span>
+                <div class="font-bold text-charcoal text-xs mt-0.5">Zero Reverse Friction</div>
+                <div class="text-[10px] text-mutedGray mt-0.5">Averts ₹160 pickup + restocking</div>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2 pt-1">
+              <button onclick="handleInterceptionResolution('keep-both-cashback')" class="flex-1 bg-emerald-800 hover:bg-emerald-900 text-white py-2 px-3.5 rounded-lg font-semibold text-xs transition flex items-center justify-center gap-1.5 shadow-2xs">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-emerald-300"></i>
+                <span>Accept ₹450 Cashback & Keep Both Bags</span>
+              </button>
+              <button onclick="handleInterceptionResolution('return-one-unit')" class="bg-white hover:bg-softAlabaster text-charcoal border border-borderGray py-2 px-3.5 rounded-lg font-medium text-xs transition flex items-center justify-center gap-1.5 shadow-2xs">
+                <span>Return 1 Unit Only (Free Pickup)</span>
+              </button>
+            </div>
+
+            <div class="pt-2 text-center border-t border-borderGray/60">
+              <button onclick="handleStandardReturnFallback('bracketing')" class="text-[11px] text-mutedGray hover:text-charcoal underline transition">
+                No thanks, continue with return
+              </button>
+            </div>
+          </div>
+        `;
+      } else {
+        card.innerHTML = `
+          <div class="p-4 bg-softAlabaster border border-borderGray rounded-xl space-y-3.5">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2 text-charcoal font-bold text-xs">
+                <i data-lucide="maximize-2" class="w-4 h-4 text-emerald-700"></i>
+                <span>Commuter 28L vs. Voyager 40L Size Comparison</span>
+              </div>
+              <span class="text-[9px] font-mono bg-white text-charcoal border border-borderGray px-2 py-0.5 rounded font-semibold">Scale Reality Check</span>
+            </div>
+
+            <p class="text-xs text-mutedGray leading-relaxed">
+              Mobile wide-angle creator lenses can make volume deceiving. The Commuter 28L carries daily office essentials + tech + lunchbox. If you need 3-4 days of clothes and dual shoes, upgrade directly to our Voyager 40L weekender.
+            </p>
+
+            <div class="p-3 bg-white rounded-lg border border-borderGray flex items-center justify-between text-xs">
+              <div>
+                <span class="font-bold text-charcoal block">Voyager 40L Weekender</span>
+                <span class="text-[11px] text-mutedGray">Holds 17.3" laptops, 3-tier packing compartment, luggage trolley pass-through.</span>
+              </div>
+              <span class="font-mono font-bold text-charcoal text-xs bg-softAlabaster px-2 py-1 rounded border border-borderGray">40 Liters</span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2 pt-1">
+              <button onclick="handleInterceptionResolution('scale-keep')" class="flex-1 bg-charcoal hover:bg-charcoalHover text-white py-2 px-3.5 rounded-lg font-semibold text-xs transition flex items-center justify-center gap-1.5 shadow-2xs">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i>
+                <span>Keep My Commuter 28L</span>
+              </button>
+              <button onclick="handleInterceptionResolution('scale-upgrade')" class="bg-white hover:bg-softAlabaster text-charcoal border border-borderGray py-2 px-3.5 rounded-lg font-medium text-xs transition flex items-center justify-center gap-1.5 shadow-2xs">
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                <span>1-Click Free Upgrade to Voyager 40L</span>
+              </button>
+            </div>
+
+            <div class="pt-2 text-center border-t border-borderGray/60">
+              <button onclick="handleStandardReturnFallback('scale')" class="text-[11px] text-mutedGray hover:text-charcoal underline transition">
+                No thanks, continue with return
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function handleStandardReturnFallback(k) {
+      const o = appState.customerOrders[appState.selectedCustomer] || appState.customerOrders.rahul;
+      let rootCauseLabel = 'General Fit & Dimension Verification';
+      let rootCauseCode = 'FIT_SPEC_MISMATCH';
+
+      if (k === 'laptop') {
+        rootCauseLabel = 'Laptop Fit Mismatch (Device Exceeds 15.6" Sleeve)';
+        rootCauseCode = 'DIMENSION_LAPTOP_OVERSIZE';
+      } else if (k === 'color') {
+        rootCauseLabel = 'Color Grading Mismatch (Social Ad LUT Filter vs. 5500K True Swatch)';
+        rootCauseCode = 'COLOR_FILTER_DISCREPANCY';
+      } else if (k === 'bracketing') {
+        rootCauseLabel = 'Multi-Color Bracketing (Customer Ordered Dual Units to Compare In-Hand)';
+        rootCauseCode = 'BRACKETING_SINGLE_UNIT_RETURN';
+      } else if (k === 'scale') {
+        rootCauseLabel = 'Capacity Mismatch (Commuter 28L vs. Voyager 40L Weekender Requirement)';
+        rootCauseCode = 'VOLUME_CAPACITY_DEFICIT';
+      }
+
+      const card = document.getElementById('interceptionResultCard');
+      if (card) {
+        card.classList.remove('hidden');
+        card.innerHTML = `
+          <div class="p-4 bg-white border border-borderGray rounded-xl shadow-xs space-y-3.5">
+            <!-- Header -->
+            <div class="flex items-center justify-between border-b border-borderGray pb-2.5">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-full bg-charcoal text-white flex items-center justify-center flex-shrink-0">
+                  <i data-lucide="package-minus" class="w-4 h-4 text-emerald-400"></i>
+                </div>
+                <div>
+                  <h3 class="text-xs font-bold text-charcoal flex items-center gap-1.5">
+                    <span>Standard Return Initiated • Verified Root Cause Logged</span>
+                  </h3>
+                  <div class="text-[11px] text-mutedGray">Order ${o.id} • ${o.name} (${o.city})</div>
+                </div>
+              </div>
+              <span class="text-[10px] font-mono bg-charcoal text-white px-2 py-0.5 rounded font-semibold">Delhivery Reverse</span>
+            </div>
+
+            <!-- Confirmation Pill -->
+            <div class="p-2.5 bg-emerald-50/90 border border-emerald-300 rounded-lg flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-700 flex-shrink-0"></i>
+              <span class="text-xs font-semibold text-emerald-950">✓ Verified Reason Logged in Unicommerce + Meta CAPI Return Deduction Fired</span>
+            </div>
+
+            <!-- Technical Pipeline Receipt Details -->
+            <div class="p-3 bg-softAlabaster rounded-lg border border-borderGray space-y-2 text-xs">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-mutedGray text-[11px] font-medium">Replaced Generic Dropdown:</span>
+                <span class="font-mono text-[11px] text-rose-800 line-through">"Didn't like the product" (52% generic)</span>
+              </div>
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-mutedGray text-[11px] font-medium">Verified Unicommerce Root Cause:</span>
+                <span class="font-mono text-[11px] text-emerald-900 font-bold bg-white px-1.5 py-0.5 rounded border border-borderGray">${rootCauseLabel} [${rootCauseCode}]</span>
+              </div>
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-mutedGray text-[11px] font-medium">Reverse Courier Logistics:</span>
+                <span class="font-mono text-[11px] text-charcoal">Bengaluru Hub (Farhan / QC Station) • AWB #DEL-REV-88419</span>
+              </div>
+              <div class="flex items-start justify-between gap-2 border-t border-borderGray/60 pt-1.5">
+                <span class="text-mutedGray text-[11px] font-medium">Meta CAPI Attribution Impact:</span>
+                <span class="font-mono text-[11px] text-charcoal font-semibold">Net GMV -₹${o.price.toLocaleString()} synced to Ad Manager (prevents over-crediting ad)</span>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center justify-between pt-1">
+              <button onclick="handleSelectReason('${k}')" class="text-xs text-mutedGray hover:text-charcoal underline font-medium">
+                ← Re-examine resolution options
+              </button>
+              <button onclick="resetInterceptionStep()" class="text-xs text-charcoal bg-softAlabaster hover:bg-borderSubtle border border-borderGray px-3 py-1.5 rounded-lg font-medium transition">
+                Done
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      // Prepend to Live FDE Event Stream
+      const stream = document.getElementById('fdeEventStreamContainer');
+      if (stream) {
+        const item = document.createElement('div');
+        item.className = 'p-2.5 rounded-lg border border-amber-300 bg-amber-50/50 hover:border-amber-400 transition text-xs';
+        item.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-bold font-mono text-charcoal text-[11px]">${o.id} • ${o.name} (${o.city})</span>
+            <span class="text-[10px] text-amber-800 font-medium">Just now</span>
+          </div>
+          <div class="text-charcoal text-[11px] font-semibold mt-1">Verified Return Logged: ${rootCauseLabel}</div>
+          <div class="flex items-center justify-between mt-1.5 pt-1.5 border-t border-amber-200 text-[10px]">
+            <span class="font-mono text-amber-900 font-semibold bg-amber-100 px-1.5 py-0.2 rounded border border-amber-300">✓ Unicommerce + Meta CAPI Synced</span>
+            <span class="font-mono text-mutedGray font-medium">AWB #DEL-REV-88419</span>
+          </div>
+        `;
+        stream.insertBefore(item, stream.firstChild);
+      }
+
+      showToast('Verified Root Cause Logged: Unicommerce tag updated & Meta CAPI return deduction fired');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function handleInterceptionResolution(act) {
+      const o = appState.customerOrders[appState.selectedCustomer] || appState.customerOrders.rahul;
+      let resolutionTitle = '';
+      let resolutionDesc = '';
+      let unicommerceLog = '';
+      let reverseSaved = 160;
+      let revenueRetained = o.price || 3200;
+
+      if (act === 'laptop-solved') {
+        resolutionTitle = 'Customer Guided to Concealed Sleeve — Order Retained';
+        resolutionDesc = `${o.name} confirmed laptop fits smoothly in false-bottom compartment after video walkthrough.`;
+        unicommerceLog = 'Categorized: Compartment Sleeve Confusion (Deflected) • AWB Reverse Pickup Cancelled';
+      } else if (act === 'laptop-upgrade-40l' || act === 'scale-upgrade') {
+        resolutionTitle = 'Free Upgrade Exchange Dispatched: Voyager 40L';
+        resolutionDesc = `Replacement Voyager 40L dispatched from Bhiwandi Hub. Outward unit delivered with zero restocking fee.`;
+        unicommerceLog = 'Categorized: Automated Size Exchange (Voyager 40L) • Courier Swap AWB Generated • Zero Refund Churn';
+      } else if (act === 'color-solved') {
+        resolutionTitle = 'Color Retained + ₹300 Store Credit Applied';
+        resolutionDesc = `${o.name} accepted 5500K daylight verification with ₹300 wallet credit for future accessories.`;
+        unicommerceLog = 'Categorized: Colorimetry Verified (Daylight LUT) • Wallet Credit Dispatched • Return Voided';
+      } else if (act === 'color-swap-black') {
+        resolutionTitle = 'Instant 1-Click Swap Created: Jet Black Commuter 28L';
+        resolutionDesc = `Jet Black unit dispatched immediately. Courier will swap units at customer doorstep simultaneously.`;
+        unicommerceLog = 'Categorized: Variant Swap (Jet Black) • Doorstep Reverse/Forward Sync AWB Active';
+      } else if (act === 'keep-both-cashback') {
+        resolutionTitle = 'Both Units Retained with ₹450 Instant Cashback';
+        resolutionDesc = `${o.name} accepted ₹450 cashback offer. Retaining 2nd bag (Sage Green) for friend/family.`;
+        unicommerceLog = 'Categorized: Bracketing Deflection (Keep Both Offer) • ₹450 Refund Sent to Razorpay • Both Units Retained';
+        revenueRetained = 5950;
+      } else if (act === 'return-one-unit') {
+        resolutionTitle = 'Partial Return: 1 Unit Only Picked Up';
+        resolutionDesc = `Prepaid Unicommerce pickup generated for single unit. Retaining 1st unit with full margin intact.`;
+        unicommerceLog = 'Categorized: Single-Unit Pickup (Unbracketed) • Reverse Courier AWB Scheduled';
+        revenueRetained = 3200;
+      } else if (act === 'scale-keep') {
+        resolutionTitle = 'Commuter 28L Retained by Customer';
+        resolutionDesc = `${o.name} confirmed daily commuter capacity is ideal for city travel.`;
+        unicommerceLog = 'Categorized: Scale Guidance Resolved • Return Voided';
+      }
+
+      appState.counters.intercepted += 1;
+      appState.counters.revenue += revenueRetained;
+      appState.counters.logistics += reverseSaved;
+
+      const counterInt = document.getElementById('counterIntercepted');
+      const counterRev = document.getElementById('counterRevenue');
+      const counterLog = document.getElementById('counterLogistics');
+      if (counterInt) counterInt.textContent = appState.counters.intercepted;
+      if (counterRev) counterRev.textContent = `₹${appState.counters.revenue.toLocaleString()}`;
+      if (counterLog) counterLog.textContent = `₹${appState.counters.logistics.toLocaleString()}`;
+
+      updateSidebarBadges(appState.activeView);
+
+      // Prepend to Live FDE Event Stream
+      const stream = document.getElementById('fdeEventStreamContainer');
+      if (stream) {
+        const item = document.createElement('div');
+        item.className = 'p-2.5 rounded-lg border border-emerald-300 bg-emerald-50/50 hover:border-emerald-400 transition text-xs';
+        item.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-bold font-mono text-charcoal text-[11px]">${o.id} • ${o.name} (${o.city})</span>
+            <span class="text-[10px] text-emerald-800 font-medium">Just now</span>
+          </div>
+          <div class="text-charcoal text-[11px] font-semibold mt-1">${resolutionTitle}</div>
+          <div class="flex items-center justify-between mt-1.5 pt-1.5 border-t border-emerald-200 text-[10px]">
+            <span class="font-mono text-emerald-800 font-semibold bg-emerald-100 px-1.5 py-0.2 rounded border border-emerald-300">Synced to Unicommerce & CAPI</span>
+            <span class="font-mono text-emerald-900 font-bold">+₹${revenueRetained.toLocaleString()} Retained</span>
+          </div>
+        `;
+        stream.insertBefore(item, stream.firstChild);
+      }
+
+      const card = document.getElementById('interceptionResultCard');
+      if (card) {
+        card.classList.remove('hidden');
+        card.innerHTML = `
+          <div class="p-4 bg-white border border-borderGray rounded-xl shadow-xs space-y-3.5">
+            
+            <!-- Success Header -->
+            <div class="flex items-center justify-between border-b border-borderGray pb-2.5">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center flex-shrink-0">
+                  <i data-lucide="check-circle" class="w-5 h-5 text-emerald-600"></i>
+                </div>
+                <div>
+                  <h3 class="text-xs font-bold text-charcoal flex items-center gap-1.5">
+                    <span>${resolutionTitle}</span>
+                    <span class="text-[9px] font-mono bg-emerald-100 text-emerald-800 px-1.5 py-0.2 rounded font-semibold">100% Deflected</span>
+                  </h3>
+                  <p class="text-[11px] text-mutedGray mt-0.5">${resolutionDesc}</p>
+                </div>
+              </div>
+              <span class="text-[10px] font-mono bg-softAlabaster border border-borderGray px-2 py-0.5 rounded text-charcoal font-semibold">${o.id}</span>
+            </div>
+
+            <!-- BEHIND-THE-SCENES FDE SYNC RECEIPT BOX -->
+            <div class="bg-[#1E2022] text-white p-3.5 rounded-xl border border-[#2E3134] space-y-2.5 font-mono">
+              <div class="flex items-center justify-between text-[10px] text-gray-300 border-b border-white/10 pb-1.5">
+                <span class="flex items-center gap-1.5 font-bold text-emerald-400">
+                  <span class="pulse-dot w-2 h-2 rounded-full bg-emerald-400"></span>
+                  BEHIND-THE-SCENES FDE PIPELINE SYNC RECEIPT
+                </span>
+                <span class="text-gray-400 text-[9px]">ID: FDE-REC-${Math.floor(100000 + Math.random() * 900000)}</span>
+              </div>
+
+              <!-- 3 Core Confirmations -->
+              <div class="space-y-2 text-xs">
+                <div class="flex items-start gap-2">
+                  <span class="text-emerald-400 font-bold leading-none mt-0.5">✓</span>
+                  <div class="text-[11px] leading-tight">
+                    <span class="text-gray-300 font-semibold">[1] Structured Reason Synced to Unicommerce:</span>
+                    <div class="text-emerald-300 text-[10px] mt-0.5">${unicommerceLog}</div>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-2">
+                  <span class="text-emerald-400 font-bold leading-none mt-0.5">✓</span>
+                  <div class="text-[11px] leading-tight">
+                    <span class="text-gray-300 font-semibold">[2] Reverse Logistics Saved:</span>
+                    <div class="text-emerald-300 text-[10px] mt-0.5">₹160 courier pickup & Bhiwandi hub QC re-tagging cost averted</div>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-2">
+                  <span class="text-emerald-400 font-bold leading-none mt-0.5">✓</span>
+                  <div class="text-[11px] leading-tight">
+                    <span class="text-gray-300 font-semibold">[3] Direct Revenue Retained:</span>
+                    <div class="text-emerald-300 text-[10px] mt-0.5">₹${revenueRetained.toLocaleString()} Sale Preserved (Zero refund churn on Breltz.in)</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-1.5 border-t border-white/10 flex items-center justify-between text-[9px] text-gray-400">
+                <span>Pipeline: Shopify ↔ Unicommerce ↔ Meta CAPI</span>
+                <span class="text-emerald-400 font-semibold">Sync: OK (18ms)</span>
+              </div>
+            </div>
+
+            <!-- Action button to test another order -->
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-[11px] text-mutedGray">Logged in Pooja's CX Deflection Dashboard</span>
+              <button onclick="resetPortalFlow(); renderDiagnosticReasons();" class="text-xs bg-charcoal hover:bg-charcoalHover text-white px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5 shadow-2xs">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                <span>Test Another Diagnostic Flow</span>
+              </button>
+            </div>
+
+          </div>
+        `;
+      }
+
+      showToast(`Interception Confirmed: Structured reason synced, ₹160 logistics saved, ₹${revenueRetained.toLocaleString()} revenue retained!`);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // Pipeline Streams Data
+    function renderPipelineModal() {
+      const container = document.getElementById('pipelineStreamsContainer');
+      if (!container) return;
+      const streams = [
+        { name: 'Shopify Orders & Catalog', role: 'Truth Source for product specs, SKU variants, customer purchase price, and initial 40% YoY volume.', status: 'Active (55% Breltz Vol)', ping: '18ms' },
+        { name: 'Unicommerce Warehouse Returns', role: 'Real-time reverse logistics stream. Tags inward units, courier AWB tracking, and Bhiwandi warehouse arrival.', status: 'Active (300u In-Transit)', ping: '42ms' },
+        { name: 'Farhan Bhiwandi QC Google Sheet', role: 'Warehouse inspection log classifying return condition (78% Grade-A unused, 14% box damage, 8% actual defect).', status: 'Active (Google API Sync)', ping: '88ms' },
+        { name: 'Freshdesk Customer Tickets', role: 'NLP mining of 1,240 verbatim customer complaints replacing generic return dropdowns with true root causes.', status: 'Active (LLM Mining)', ping: '120ms' },
+        { name: 'Meta Conversions API (CAPI)', role: 'Sends offline Grade-A return deductions back to Meta ad set algorithms to penalize vanity scale creatives.', status: 'Offline Reconciliation', ping: '65ms' }
+      ];
+
+      container.innerHTML = streams.map(s => `
+        <div class="p-3 bg-softAlabaster rounded-xl border border-borderGray flex items-start justify-between gap-3">
+          <div class="space-y-0.5">
+            <div class="font-bold text-charcoal text-xs">${s.name}</div>
+            <div class="text-[11px] text-mutedGray leading-tight">${s.role}</div>
+          </div>
+          <div class="text-right flex-shrink-0">
+            <span class="text-[9px] font-mono bg-white text-emerald-800 border border-borderGray px-1.5 py-0.5 rounded font-semibold">${s.status}</span>
+            <div class="text-[9px] text-mutedGray font-mono mt-1">${s.ping}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleModal(id, open) {
+      const el = document.getElementById(id);
+      if (el) {
+        if (open) el.classList.remove('hidden');
+        else el.classList.add('hidden');
+      }
+    }
+
+    function applyShopifyPdpThemeFix() {
+      toggleModal('scaleModal', false);
+      const badge = document.getElementById('pdpStatusBadge');
+      if (badge) {
+        badge.innerHTML = '<span class="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200"><i data-lucide="check" class="w-3 h-3 text-emerald-600"></i> Queued for Shopify Theme</span>';
+      }
+      const btn = document.getElementById('pdpPreviewModalBtn');
+      if (btn) {
+        btn.innerHTML = '<i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-600"></i><span>Theme Active</span>';
+        btn.className = 'text-xs bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1 shadow-2xs';
+      }
+      showToast('Human-Scale & Sleeve Tolerance Graphic successfully queued for Shopify Theme! (-4.2% Return Rate)');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const t = document.createElement('div');
+      t.className = `pointer-events-auto text-xs px-3.5 py-2.5 rounded-xl shadow-lg border flex items-center gap-2 transition-all transform duration-300 translate-y-2 opacity-0 ${type === 'warning' ? 'bg-charcoal text-amber-300 border-amber-600' : 'bg-charcoal text-white border-charcoalBorder'}`;
+      t.innerHTML = `
+        <i data-lucide="${type === 'warning' ? 'alert-triangle' : 'check-circle'}" class="w-4 h-4 ${type === 'warning' ? 'text-amber-400' : 'text-emerald-400'} flex-shrink-0"></i>
+        <span>${msg}</span>
+      `;
+      container.appendChild(t);
+      if (window.lucide) lucide.createIcons();
+      setTimeout(() => { t.classList.remove('translate-y-2', 'opacity-0'); }, 10);
+      setTimeout(() => {
+        t.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => t.remove(), 300);
+      }, 4000);
+    }
+
+    // DOM Ready
+    window.addEventListener('DOMContentLoaded', () => {
+      updateSidebarBadges('view-exec');
+      renderCampaignTable();
+      initCharts();
+      updateSkuTruthCard();
+      renderOrderSelectors();
+      selectCustomerOrder('rahul');
+      renderPipelineModal();
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
